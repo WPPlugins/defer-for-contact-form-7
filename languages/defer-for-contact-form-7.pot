@@ -1,0 +1,152 @@
+# Translation template for Defer for Contact Form 7.
+# Copyright (C) 2026 Vitalii Ryabinin
+# This file is distributed under the same license as the Defer for Contact Form 7 package.
+#
+
+msgid ""
+msgstr ""
+"Project-Id-Version: Defer for Contact Form 7\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-06-20 14:20+0700\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: cf7-defer-recaptcha.php:153
+msgid ""
+"“Defer for Contact Form 7” requires the Contact Form 7 plugin to be active. "
+"It is currently inactive, so this plugin does nothing."
+msgstr ""
+
+#: includes/recaptcha__premium_only.php:260 includes/settings.php:117
+msgid "Lazy reCAPTCHA v3"
+msgstr ""
+
+#: includes/recaptcha__premium_only.php:264
+msgid "Conflict:"
+msgstr ""
+
+#: includes/recaptcha__premium_only.php:265
+msgid ""
+"Contact Form 7’s built-in reCAPTCHA is enabled (Contact → Integration). It "
+"loads api.js site-wide and defeats the lazy loading. Remove the keys on "
+"CF7’s “Integration” tab and use this plugin only."
+msgstr ""
+
+#: includes/recaptcha__premium_only.php:270
+msgid ""
+"Google’s api.js loads only on the first interaction with a form, and the "
+"score check is server-side. Create v3 keys at"
+msgstr ""
+
+#: includes/recaptcha__premium_only.php:272
+msgid "Do NOT fill in reCAPTCHA on CF7’s own “Integration” tab."
+msgstr ""
+
+#: includes/recaptcha__premium_only.php:276 includes/settings.php:134
+msgid "Enable reCAPTCHA v3"
+msgstr ""
+
+#: includes/recaptcha__premium_only.php:280 includes/settings.php:135
+msgid "Activates protection (both keys below are required)."
+msgstr ""
+
+#: includes/recaptcha__premium_only.php:285 includes/settings.php:138
+msgid "Site Key (public)"
+msgstr ""
+
+#: includes/recaptcha__premium_only.php:288
+msgid "Defined in wp-config.php (CF7DEFER_RECAPTCHA_SITE_KEY)"
+msgstr ""
+
+#: includes/recaptcha__premium_only.php:295 includes/settings.php:142
+msgid "Secret Key"
+msgstr ""
+
+#: includes/recaptcha__premium_only.php:298
+msgid "Defined in wp-config.php (CF7DEFER_RECAPTCHA_SECRET_KEY)"
+msgstr ""
+
+#: includes/recaptcha__premium_only.php:301
+msgid ""
+"Stored in the database as plain text. For production, defining it as a "
+"constant in wp-config.php is safer."
+msgstr ""
+
+#: includes/recaptcha__premium_only.php:306 includes/settings.php:146
+msgid "Score threshold"
+msgstr ""
+
+#: includes/recaptcha__premium_only.php:309
+msgid ""
+"Submissions scoring below the threshold are flagged as spam. Default 0.5 "
+"(1.0 = almost certainly human, 0.0 = bot)."
+msgstr ""
+
+#: includes/recaptcha__premium_only.php:313 includes/settings.php:150
+msgid "Action name"
+msgstr ""
+
+#: includes/recaptcha__premium_only.php:316
+msgid "Shown in the Google admin console as “Action”. Default: cf7."
+msgstr ""
+
+#: includes/recaptcha__premium_only.php:320 includes/settings.php:154
+msgid "Hide the reCAPTCHA badge"
+msgstr ""
+
+#: includes/recaptcha__premium_only.php:324 includes/settings.php:155
+msgid ""
+"Hides the floating badge and adds a text disclaimer below the form (required "
+"by Google ToS when the badge is hidden)."
+msgstr ""
+
+#: includes/settings.php:14
+msgid "Defer"
+msgstr ""
+
+#: includes/settings.php:15
+msgid "Performance"
+msgstr ""
+
+#: includes/settings.php:55
+msgid "CF7 Performance — Defer"
+msgstr ""
+
+#: includes/settings.php:60
+msgid "Take CF7 off the critical rendering path"
+msgstr ""
+
+#: includes/settings.php:63
+msgid "Move wp-hooks/wp-i18n to the footer"
+msgstr ""
+
+#: includes/settings.php:67
+msgid ""
+"Removes the first-paint block caused by CF7’s dependency scripts. Safe on "
+"every page."
+msgstr ""
+
+#: includes/settings.php:72
+msgid "Async-load CF7 CSS"
+msgstr ""
+
+#: includes/settings.php:76
+msgid ""
+"Form styles load via media=print + onload. The form may flash unstyled for "
+"~50 ms — no effect on logic."
+msgstr ""
+
+#: includes/settings.php:112
+msgid ""
+"Spam protection without a PageSpeed hit: Google’s api.js loads only on the "
+"first interaction with a form, and the score check is server-side."
+msgstr ""
+
+#: includes/settings.php:113
+msgid "Available in the Pro version"
+msgstr ""
