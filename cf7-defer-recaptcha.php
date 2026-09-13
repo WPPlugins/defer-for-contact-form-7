@@ -3,7 +3,7 @@
 /**
  * Plugin Name:       Defer for Contact Form 7
  * Description:       Снимает Contact Form 7 с критического пути рендера: переносит wp-hooks/wp-i18n в footer и грузит CSS формы асинхронно. Без ударов по PageSpeed.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Requires Plugins:  contact-form-7
@@ -61,7 +61,7 @@ if ( function_exists( 'cf7defer_fs' ) ) {
         do_action( 'cf7defer_fs_loaded' );
     }
     /* ── Плагин ──────────────────────────────────────────────────────────── */
-    define( 'CF7DEFER_VERSION', '1.0.0' );
+    define( 'CF7DEFER_VERSION', '1.1.0' );
     define( 'CF7DEFER_FILE', __FILE__ );
     define( 'CF7DEFER_DIR', plugin_dir_path( __FILE__ ) );
     define( 'CF7DEFER_URL', plugin_dir_url( __FILE__ ) );
@@ -78,6 +78,8 @@ if ( function_exists( 'cf7defer_fs' ) ) {
     cf7defer_fs()->add_action( 'after_uninstall', 'cf7defer_uninstall_cleanup' );
     function cf7defer_uninstall_cleanup() {
         delete_option( CF7DEFER_OPTION );
+        delete_option( 'cf7defer_installed_version' );
+        delete_option( 'cf7defer_yandex_notice_pending' );
     }
 
     /**
@@ -123,6 +125,9 @@ if ( function_exists( 'cf7defer_fs' ) ) {
         require_once CF7DEFER_DIR . 'includes/defer.php';
         if ( is_admin() ) {
             require_once CF7DEFER_DIR . 'includes/settings.php';
+            cf7defer_track_upgrade();
+            add_action( 'admin_init', 'cf7defer_dismiss_yandex_notice' );
+            add_action( 'admin_notices', 'cf7defer_yandex_notice' );
         }
     }
 
@@ -131,6 +136,49 @@ if ( function_exists( 'cf7defer_fs' ) ) {
             return;
         }
         echo '<div class="notice notice-warning"><p>' . esc_html__( '”Defer for Contact Form 7” requires the Contact Form 7 plugin to be active. It is currently inactive, so this plugin does nothing.', 'defer-for-contact-form-7' ) . '</p></div>';
+    }
+
+    /**
+     * Фиксируем версию, с которой апгрейднулись. Если она старше 1.1.0 (до Яндекс
+     * SmartCaptcha) — ставим флаг «показать анонс». На свежих установках версии ещё
+     * нет — просто фиксируем текущую, без анонса (апгрейдить не с чего).
+     */
+    function cf7defer_track_upgrade() {
+        $installed = get_option( 'cf7defer_installed_version' );
+        if ( $installed && version_compare( $installed, '1.1.0', '<' ) ) {
+            update_option( 'cf7defer_yandex_notice_pending', 1 );
+        }
+        if ( $installed !== CF7DEFER_VERSION ) {
+            update_option( 'cf7defer_installed_version', CF7DEFER_VERSION );
+        }
+    }
+
+    /** Ссылка «Скрыть» под анонсом — снимает флаг без AJAX, обычным редиректом. */
+    function cf7defer_dismiss_yandex_notice() {
+        if ( !isset( $_GET['cf7defer_dismiss_yandex_notice'] ) ) {
+            return;
+        }
+        if ( !current_user_can( 'manage_options' ) ) {
+            return;
+        }
+        check_admin_referer( 'cf7defer_dismiss_yandex_notice' );
+        delete_option( 'cf7defer_yandex_notice_pending' );
+        wp_safe_redirect( remove_query_arg( array('cf7defer_dismiss_yandex_notice', '_wpnonce') ) );
+        exit;
+    }
+
+    /** Анонс для апгрейдеров: в Pro появился второй провайдер капчи — Яндекс SmartCaptcha. */
+    function cf7defer_yandex_notice() {
+        if ( !current_user_can( 'manage_options' ) || !get_option( 'cf7defer_yandex_notice_pending' ) ) {
+            return;
+        }
+        $dismiss_url = wp_nonce_url( add_query_arg( 'cf7defer_dismiss_yandex_notice', '1' ), 'cf7defer_dismiss_yandex_notice' );
+        $settings_link = '<a href="' . esc_url( admin_url( 'admin.php?page=cf7defer' ) ) . '">' . esc_html__( 'Contact → Performance', 'defer-for-contact-form-7' ) . '</a>';
+        echo '<div class="notice notice-info"><p>' . sprintf( 
+            /* translators: %s: link to the plugin settings page */
+            esc_html__( '“Defer for Contact Form 7” Pro now supports Yandex SmartCaptcha (invisible mode) as an alternative to Google reCAPTCHA v3 — handy for sites served from Russia. Switch providers under %s.', 'defer-for-contact-form-7' ),
+            $settings_link
+         ) . '</p><p><a href="' . esc_url( $dismiss_url ) . '">' . esc_html__( 'Dismiss', 'defer-for-contact-form-7' ) . '</a></p></div>';
     }
 
 }

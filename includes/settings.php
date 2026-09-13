@@ -80,13 +80,13 @@ function cf7defer_render_page()
             </table>
 
             <?php
-            // Premium: реальные поля reCAPTCHA для покупателей; иначе — тизер с апселлом.
+            // Premium: реальные поля капчи для покупателей; иначе — тизер с апселлом.
             // can_use_premium_code() (без суффикса __premium_only) остаётся в free-сборке
             // и там всегда false → показывается тизер.
-            if (function_exists('cf7defer_fs') && cf7defer_fs()->can_use_premium_code() && function_exists('cf7defer_render_recaptcha_settings')) {
-                cf7defer_render_recaptcha_settings();
+            if (function_exists('cf7defer_fs') && cf7defer_fs()->can_use_premium_code() && function_exists('cf7defer_render_captcha_settings')) {
+                cf7defer_render_captcha_settings();
             } else {
-                cf7defer_render_recaptcha_teaser();
+                cf7defer_render_captcha_teaser();
             }
             ?>
 
@@ -97,21 +97,21 @@ function cf7defer_render_page()
 }
 
 /**
- * Тизер платной фичи: секция reCAPTCHA показана визуально, но все поля disabled и
+ * Тизер платной фичи: секция капчи показана визуально, но все поля disabled и
  * вне формы настроек — никакого функционала и ничего не сохраняется. Апселл к Pro.
  */
-function cf7defer_render_recaptcha_teaser()
+function cf7defer_render_captcha_teaser()
 {
     // Upgrade-ссылку отдаёт Freemius (fs()->get_upgrade_url()) через этот фильтр.
     // Пока пусто — показываем текст без ссылки, чтобы не было битого/чужого URL.
     $upgrade_url = apply_filters('cf7defer_upgrade_url', '');
 
-    $intro = __('Spam protection without a PageSpeed hit: Google’s api.js loads only on the first interaction with a form, and the score check is server-side.', 'defer-for-contact-form-7');
+    $intro = __('Spam protection without a PageSpeed hit: choose Google reCAPTCHA v3 or Yandex SmartCaptcha (invisible, works reliably from Russia) — the provider’s script loads only on the first interaction with a form, and the check is server-side.', 'defer-for-contact-form-7');
     $cta   = __('Available in the Pro version', 'defer-for-contact-form-7');
     ?>
     <div style="opacity:.7;pointer-events:none;margin-top:28px;border-top:1px solid #dcdcde;padding-top:8px">
         <h2 class="title">
-            <?php esc_html_e('Lazy reCAPTCHA v3', 'defer-for-contact-form-7'); ?>
+            <?php esc_html_e('Lazy Anti-Spam Captcha', 'defer-for-contact-form-7'); ?>
             <span style="display:inline-block;margin-left:8px;padding:1px 8px;border-radius:10px;background:#2271b1;color:#fff;font-size:11px;font-weight:600;vertical-align:middle;letter-spacing:.3px">PRO</span>
         </h2>
     </div>
@@ -128,28 +128,25 @@ function cf7defer_render_recaptcha_teaser()
     <div style="opacity:.55;pointer-events:none;user-select:none" aria-hidden="true">
         <table class="form-table" role="presentation">
             <tr>
-                <th scope="row"><?php esc_html_e('Enable reCAPTCHA v3', 'defer-for-contact-form-7'); ?></th>
-                <td><label><input type="checkbox" disabled /> <?php esc_html_e('Activates protection (both keys below are required).', 'defer-for-contact-form-7'); ?></label></td>
+                <th scope="row"><?php esc_html_e('Enable captcha protection', 'defer-for-contact-form-7'); ?></th>
+                <td><label><input type="checkbox" disabled /> <?php esc_html_e('Activates protection with the selected provider (its keys are required).', 'defer-for-contact-form-7'); ?></label></td>
             </tr>
             <tr>
-                <th scope="row"><?php esc_html_e('Site Key (public)', 'defer-for-contact-form-7'); ?></th>
+                <th scope="row"><?php esc_html_e('Provider', 'defer-for-contact-form-7'); ?></th>
+                <td>
+                    <select disabled>
+                        <option><?php esc_html_e('Google reCAPTCHA v3 (score-based)', 'defer-for-contact-form-7'); ?></option>
+                        <option><?php esc_html_e('Yandex SmartCaptcha (invisible)', 'defer-for-contact-form-7'); ?></option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><?php esc_html_e('Site / Client key (public)', 'defer-for-contact-form-7'); ?></th>
                 <td><input type="text" class="regular-text" placeholder="6Lxxxxx…" disabled /></td>
             </tr>
             <tr>
-                <th scope="row"><?php esc_html_e('Secret Key', 'defer-for-contact-form-7'); ?></th>
+                <th scope="row"><?php esc_html_e('Secret / Server key', 'defer-for-contact-form-7'); ?></th>
                 <td><input type="password" class="regular-text" placeholder="6Lxxxxx…" disabled /></td>
-            </tr>
-            <tr>
-                <th scope="row"><?php esc_html_e('Score threshold', 'defer-for-contact-form-7'); ?></th>
-                <td><input type="number" step="0.1" min="0" max="1" value="0.5" disabled /></td>
-            </tr>
-            <tr>
-                <th scope="row"><?php esc_html_e('Action name', 'defer-for-contact-form-7'); ?></th>
-                <td><input type="text" class="regular-text" value="cf7" disabled /></td>
-            </tr>
-            <tr>
-                <th scope="row"><?php esc_html_e('Hide the reCAPTCHA badge', 'defer-for-contact-form-7'); ?></th>
-                <td><label><input type="checkbox" checked disabled /> <?php esc_html_e('Hides the floating badge and adds a text disclaimer below the form (required by Google ToS when the badge is hidden).', 'defer-for-contact-form-7'); ?></label></td>
             </tr>
         </table>
     </div>

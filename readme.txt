@@ -4,7 +4,7 @@ Tags: contact form 7, cf7, performance, pagespeed, defer
 Requires at least: 6.0
 Tested up to: 7.0
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,11 +25,10 @@ This plugin does NOT defer jQuery — on purpose. Deferring jQuery is only safe 
 
 == Pro version ==
 
-Defer for Contact Form 7 Pro adds lazy-loaded Google reCAPTCHA v3 — spam protection without a PageSpeed hit:
+Defer for Contact Form 7 Pro adds lazy-loaded anti-spam captcha — spam protection without a PageSpeed hit. Pick one provider (they are not run at the same time):
 
-* Google's api.js loads only on the first interaction with a form, so it never appears in Lighthouse/PSI.
-* The score check is server-side; a fresh single-use token is fetched for every submission.
-* The badge is hidden with the required Google disclaimer (GDPR-friendly); configurable score threshold and action label.
+* **Google reCAPTCHA v3** — score-based. api.js loads only on the first interaction with a form, so it never appears in Lighthouse/PSI. The score check is server-side; a fresh single-use token is fetched for every submission. The badge is hidden with the required Google disclaimer (GDPR-friendly); configurable score threshold and action label.
+* **Yandex SmartCaptcha** — invisible mode, no widget shown unless the visitor looks suspicious. Same lazy-loading approach, binary server-side check. A practical alternative for sites served from Russia, where Google's services aren't always reliable.
 
 The free version stays fully functional on its own.
 
@@ -50,6 +49,10 @@ Yes, but minifiers that combine and reorder scripts can interfere with the head�
 
 No. It makes no external requests and stores no personal data.
 
+= Does this support Yandex SmartCaptcha? =
+
+Yes, in the Pro version — as an alternative to Google reCAPTCHA v3. Choose the provider under Contact → Performance; only one is active at a time.
+
 == Screenshots ==
 
 1. Plugin settings page under Contact → Performance: defer/async toggles and the Pro reCAPTCHA v3 section.
@@ -59,6 +62,10 @@ No. It makes no external requests and stores no personal data.
 Questions, bug reports or feature requests: https://www.linkedin.com/in/vitalii-ryabinin/
 
 == Changelog ==
+
+= 1.1.0 =
+* Pro: added Yandex SmartCaptcha (invisible mode) as an alternative anti-spam provider alongside Google reCAPTCHA v3 — switch between them under Contact → Performance.
+* Updated the bundled Freemius SDK to 2.13.4.
 
 = 1.0.0 =
 * Initial release: CF7 core defer + async CSS.
