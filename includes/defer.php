@@ -51,14 +51,30 @@ function cf7defer_async_css($html, $handle)
         return $html;
     }
 
-    if ('contact-form-7' === $handle || 'contact-form-7-rtl' === $handle) {
-        // Только если ещё не обработано (например, темой) — иначе str_replace просто
-        // не найдёт совпадения и вернёт строку как есть.
-        return str_replace(
-            "rel='stylesheet'",
-            "rel='stylesheet' media='print' onload=\"this.media='all'\"",
-            $html
-        );
+    if ('contact-form-7' !== $handle && 'contact-form-7-rtl' !== $handle) {
+        return $html;
     }
-    return $html;
+
+    // WP 6.2+: правим атрибуты через HTML API — не зависит от кавычек в разметке и
+    // заменяет media, а не дописывает второй (раньше выходило media='print' … media='all').
+    if (class_exists('WP_HTML_Tag_Processor')) {
+        $tags = new WP_HTML_Tag_Processor($html);
+        while ($tags->next_tag('link')) {
+            if ('stylesheet' !== $tags->get_attribute('rel') || null !== $tags->get_attribute('onload')) {
+                continue; // не стиль или уже обработан (например, темой)
+            }
+            $media = $tags->get_attribute('media');
+            $media = (is_string($media) && '' !== $media) ? $media : 'all';
+            $tags->set_attribute('media', 'print');
+            $tags->set_attribute('onload', "this.media='" . esc_js($media) . "'");
+        }
+        return $tags->get_updated_html();
+    }
+
+    // WP 6.0–6.1: прежняя замена строки. Если совпадения нет — строка возвращается как есть.
+    return str_replace(
+        "rel='stylesheet'",
+        "rel='stylesheet' media='print' onload=\"this.media='all'\"",
+        $html
+    );
 }

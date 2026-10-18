@@ -1,152 +1,348 @@
-# Translation template for Defer for Contact Form 7.
 # Copyright (C) 2026 Vitalii Ryabinin
-# This file is distributed under the same license as the Defer for Contact Form 7 package.
-#
-
+# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Defer for Contact Form 7\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-20 14:20+0700\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Project-Id-Version: Defer for Contact Form 7 1.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/defer-for-contact-form-7\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
-"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-17T22:06:51+03:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: defer-for-contact-form-7\n"
 
-#: cf7-defer-recaptcha.php:153
-msgid ""
-"“Defer for Contact Form 7” requires the Contact Form 7 plugin to be active. "
-"It is currently inactive, so this plugin does nothing."
+#. Plugin Name of the plugin
+#: cf7-defer-recaptcha.php
+msgid "Defer for Contact Form 7"
 msgstr ""
 
-#: includes/recaptcha__premium_only.php:260 includes/settings.php:117
-msgid "Lazy reCAPTCHA v3"
+#. Plugin URI of the plugin
+#: cf7-defer-recaptcha.php
+msgid "https://rowan-web.ru/en/blog/defer-for-contact-form-7/"
 msgstr ""
 
-#: includes/recaptcha__premium_only.php:264
+#. Description of the plugin
+#: cf7-defer-recaptcha.php
+msgid "Takes Contact Form 7 off the critical rendering path: moves its head scripts to the footer and loads the form CSS asynchronously. No PageSpeed hit."
+msgstr ""
+
+#. Author of the plugin
+#: cf7-defer-recaptcha.php
+msgid "Vitalii Ryabinin"
+msgstr ""
+
+#. Author URI of the plugin
+#: cf7-defer-recaptcha.php
+msgid "https://rowan-web.ru/en/"
+msgstr ""
+
+#: cf7-defer-recaptcha.php:194
+msgid "”Defer for Contact Form 7” requires the Contact Form 7 plugin to be active. It is currently inactive, so this plugin does nothing."
+msgstr ""
+
+#: cf7-defer-recaptcha.php:246
+msgid "Contact → Performance"
+msgstr ""
+
+#. translators: %s: link to the plugin settings page
+#: cf7-defer-recaptcha.php:251
+#, php-format
+msgid "“Defer for Contact Form 7” Pro now supports Yandex SmartCaptcha (invisible mode) as an alternative to Google reCAPTCHA v3 — handy for sites served from Russia. Switch providers under %s."
+msgstr ""
+
+#: cf7-defer-recaptcha.php:254
+msgid "Dismiss"
+msgstr ""
+
+#: includes/antispam.php:34
+msgid "Leave this field empty"
+msgstr ""
+
+#: includes/captcha__premium_only.php:368
+#: includes/settings.php:177
+msgid "Lazy Anti-Spam Captcha"
+msgstr ""
+
+#: includes/captcha__premium_only.php:372
 msgid "Conflict:"
 msgstr ""
 
-#: includes/recaptcha__premium_only.php:265
-msgid ""
-"Contact Form 7’s built-in reCAPTCHA is enabled (Contact → Integration). It "
-"loads api.js site-wide and defeats the lazy loading. Remove the keys on "
-"CF7’s “Integration” tab and use this plugin only."
+#: includes/captcha__premium_only.php:373
+msgid "Contact Form 7’s built-in reCAPTCHA is enabled (Contact → Integration). It loads api.js site-wide and defeats the lazy loading. Remove the keys on CF7’s “Integration” tab and use this plugin only."
 msgstr ""
 
-#: includes/recaptcha__premium_only.php:270
-msgid ""
-"Google’s api.js loads only on the first interaction with a form, and the "
-"score check is server-side. Create v3 keys at"
+#: includes/captcha__premium_only.php:378
+msgid "The provider’s script loads only on the first interaction with a form, and the check is server-side. Pick one provider — they are not run at the same time."
 msgstr ""
 
-#: includes/recaptcha__premium_only.php:272
+#: includes/captcha__premium_only.php:382
+msgid "Enable captcha protection"
+msgstr ""
+
+#: includes/captcha__premium_only.php:386
+msgid "Activates protection with the provider selected below (its keys are required)."
+msgstr ""
+
+#: includes/captcha__premium_only.php:391
+msgid "Provider"
+msgstr ""
+
+#: includes/captcha__premium_only.php:394
+msgid "Google reCAPTCHA v3 (score-based)"
+msgstr ""
+
+#: includes/captcha__premium_only.php:395
+msgid "Yandex SmartCaptcha (invisible)"
+msgstr ""
+
+#: includes/captcha__premium_only.php:402
+msgid "Google reCAPTCHA v3"
+msgstr ""
+
+#: includes/captcha__premium_only.php:404
+msgid "Create v3 keys at"
+msgstr ""
+
+#: includes/captcha__premium_only.php:406
 msgid "Do NOT fill in reCAPTCHA on CF7’s own “Integration” tab."
 msgstr ""
 
-#: includes/recaptcha__premium_only.php:276 includes/settings.php:134
-msgid "Enable reCAPTCHA v3"
-msgstr ""
-
-#: includes/recaptcha__premium_only.php:280 includes/settings.php:135
-msgid "Activates protection (both keys below are required)."
-msgstr ""
-
-#: includes/recaptcha__premium_only.php:285 includes/settings.php:138
+#: includes/captcha__premium_only.php:410
 msgid "Site Key (public)"
 msgstr ""
 
-#: includes/recaptcha__premium_only.php:288
+#: includes/captcha__premium_only.php:413
 msgid "Defined in wp-config.php (CF7DEFER_RECAPTCHA_SITE_KEY)"
 msgstr ""
 
-#: includes/recaptcha__premium_only.php:295 includes/settings.php:142
+#: includes/captcha__premium_only.php:420
 msgid "Secret Key"
 msgstr ""
 
-#: includes/recaptcha__premium_only.php:298
+#: includes/captcha__premium_only.php:423
 msgid "Defined in wp-config.php (CF7DEFER_RECAPTCHA_SECRET_KEY)"
 msgstr ""
 
-#: includes/recaptcha__premium_only.php:301
-msgid ""
-"Stored in the database as plain text. For production, defining it as a "
-"constant in wp-config.php is safer."
+#: includes/captcha__premium_only.php:426
+#: includes/captcha__premium_only.php:484
+msgid "Stored in the database as plain text. For production, defining it as a constant in wp-config.php is safer."
 msgstr ""
 
-#: includes/recaptcha__premium_only.php:306 includes/settings.php:146
+#: includes/captcha__premium_only.php:431
 msgid "Score threshold"
 msgstr ""
 
-#: includes/recaptcha__premium_only.php:309
-msgid ""
-"Submissions scoring below the threshold are flagged as spam. Default 0.5 "
-"(1.0 = almost certainly human, 0.0 = bot)."
+#: includes/captcha__premium_only.php:434
+msgid "Submissions scoring below the threshold are flagged as spam. Default 0.5 (1.0 = almost certainly human, 0.0 = bot)."
 msgstr ""
 
-#: includes/recaptcha__premium_only.php:313 includes/settings.php:150
+#: includes/captcha__premium_only.php:438
 msgid "Action name"
 msgstr ""
 
-#: includes/recaptcha__premium_only.php:316
+#: includes/captcha__premium_only.php:441
 msgid "Shown in the Google admin console as “Action”. Default: cf7."
 msgstr ""
 
-#: includes/recaptcha__premium_only.php:320 includes/settings.php:154
+#: includes/captcha__premium_only.php:445
 msgid "Hide the reCAPTCHA badge"
 msgstr ""
 
-#: includes/recaptcha__premium_only.php:324 includes/settings.php:155
-msgid ""
-"Hides the floating badge and adds a text disclaimer below the form (required "
-"by Google ToS when the badge is hidden)."
+#: includes/captcha__premium_only.php:449
+msgid "Hides the floating badge and adds a text disclaimer below the form (required by Google ToS when the badge is hidden)."
 msgstr ""
 
-#: includes/settings.php:14
+#: includes/captcha__premium_only.php:457
+msgid "Yandex SmartCaptcha"
+msgstr ""
+
+#: includes/captcha__premium_only.php:459
+msgid "Create a key at"
+msgstr ""
+
+#: includes/captcha__premium_only.php:461
+msgid "(SmartCaptcha service) and add this site’s domain to the allowed list there. Invisible mode is automatic — no extra widget is shown unless the visitor looks suspicious."
+msgstr ""
+
+#: includes/captcha__premium_only.php:464
+msgid "SmartCaptcha loads its own Yandex Metrika script and shows its own “data processing policy” link — this happens automatically and isn’t configurable here. Make sure your site’s privacy policy mentions this."
+msgstr ""
+
+#: includes/captcha__premium_only.php:468
+msgid "Client key (public)"
+msgstr ""
+
+#: includes/captcha__premium_only.php:471
+msgid "Defined in wp-config.php (CF7DEFER_YANDEX_SITE_KEY)"
+msgstr ""
+
+#: includes/captcha__premium_only.php:478
+msgid "Server key"
+msgstr ""
+
+#: includes/captcha__premium_only.php:481
+msgid "Defined in wp-config.php (CF7DEFER_YANDEX_SECRET_KEY)"
+msgstr ""
+
+#: includes/settings.php:20
 msgid "Defer"
 msgstr ""
 
-#: includes/settings.php:15
+#: includes/settings.php:21
 msgid "Performance"
 msgstr ""
 
-#: includes/settings.php:55
+#: includes/settings.php:73
+msgid "Available in the Pro version"
+msgstr ""
+
+#: includes/settings.php:93
 msgid "CF7 Performance — Defer"
 msgstr ""
 
-#: includes/settings.php:60
+#: includes/settings.php:98
 msgid "Take CF7 off the critical rendering path"
 msgstr ""
 
-#: includes/settings.php:63
+#: includes/settings.php:101
 msgid "Move wp-hooks/wp-i18n to the footer"
 msgstr ""
 
-#: includes/settings.php:67
-msgid ""
-"Removes the first-paint block caused by CF7’s dependency scripts. Safe on "
-"every page."
+#: includes/settings.php:105
+msgid "Removes the first-paint block caused by CF7’s dependency scripts. Safe on every page."
 msgstr ""
 
-#: includes/settings.php:72
+#: includes/settings.php:110
 msgid "Async-load CF7 CSS"
 msgstr ""
 
-#: includes/settings.php:76
-msgid ""
-"Form styles load via media=print + onload. The form may flash unstyled for "
-"~50 ms — no effect on logic."
+#: includes/settings.php:114
+msgid "Form styles load via media=print + onload. The form may flash unstyled for ~50 ms — no effect on logic."
 msgstr ""
 
-#: includes/settings.php:112
-msgid ""
-"Spam protection without a PageSpeed hit: Google’s api.js loads only on the "
-"first interaction with a form, and the score check is server-side."
+#: includes/settings.php:120
+msgid "Lightweight anti-spam"
 msgstr ""
 
-#: includes/settings.php:113
-msgid "Available in the Pro version"
+#: includes/settings.php:122
+msgid "No external services and no extra requests. Both checks are off by default — turn them on if you don’t already use another anti-spam plugin for your forms."
+msgstr ""
+
+#: includes/settings.php:126
+msgid "Honeypot field"
+msgstr ""
+
+#: includes/settings.php:130
+msgid "Adds a field hidden from visitors to every form. Bots fill it in — such submissions are marked as spam."
+msgstr ""
+
+#: includes/settings.php:135
+msgid "Time trap"
+msgstr ""
+
+#: includes/settings.php:139
+msgid "Marks as spam submissions sent faster than a human could fill in the form, and submissions from clients without JavaScript."
+msgstr ""
+
+#: includes/settings.php:143
+msgid "Minimum time on page before sending, seconds:"
+msgstr ""
+
+#: includes/settings.php:147
+msgid "Default 3. Works with page caching: the time is measured in the visitor’s browser."
+msgstr ""
+
+#: includes/settings.php:182
+msgid "Spam protection without a PageSpeed hit: choose Google reCAPTCHA v3 or Yandex SmartCaptcha (invisible, works reliably from Russia) — the provider’s script loads only on the first interaction with a form, and the check is server-side."
+msgstr ""
+
+#: includes/settings.php:196
+msgid "Blocked spam"
+msgstr ""
+
+#. translators: 1: number of blocked submissions, 2: date counting started
+#: includes/settings.php:202
+#, php-format
+msgid "%1$s spam submission blocked since %2$s."
+msgid_plural "%1$s spam submissions blocked since %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/settings.php:207
+msgid "Nothing blocked yet. Submissions stopped by the honeypot, the time trap or the captcha are counted here."
+msgstr ""
+
+#: includes/settings.php:217
+msgid "Breakdown by reason, a 30-day chart and a log of what bots typed into your forms."
+msgstr ""
+
+#: includes/spam-log__premium_only.php:147
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: includes/spam-log__premium_only.php:194
+msgid "Reset statistics and log"
+msgstr ""
+
+#: includes/spam-log__premium_only.php:211
+msgid "Last 30 days"
+msgstr ""
+
+#: includes/spam-log__premium_only.php:212
+msgid "Blocked submissions per day, last 30 days"
+msgstr ""
+
+#: includes/spam-log__premium_only.php:240
+msgid "Recent blocked submissions"
+msgstr ""
+
+#: includes/spam-log__premium_only.php:242
+msgid "What was typed into the form. No IP addresses are stored; values are cut to 100 characters, entries are kept for 30 days."
+msgstr ""
+
+#: includes/spam-log__premium_only.php:245
+msgid "No entries yet."
+msgstr ""
+
+#: includes/spam-log__premium_only.php:251
+msgid "Date"
+msgstr ""
+
+#: includes/spam-log__premium_only.php:252
+msgid "Form"
+msgstr ""
+
+#: includes/spam-log__premium_only.php:253
+msgid "Reason"
+msgstr ""
+
+#: includes/spam-log__premium_only.php:254
+msgid "Submitted fields"
+msgstr ""
+
+#: includes/stats.php:35
+msgid "Honeypot field filled in"
+msgstr ""
+
+#: includes/stats.php:36
+msgid "Sent too fast"
+msgstr ""
+
+#: includes/stats.php:37
+msgid "No JavaScript (time trap)"
+msgstr ""
+
+#: includes/stats.php:38
+msgid "Captcha: no token"
+msgstr ""
+
+#: includes/stats.php:39
+msgid "Captcha: low score"
+msgstr ""
+
+#: includes/stats.php:40
+msgid "Captcha: check failed"
 msgstr ""

@@ -4,7 +4,7 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInite7c0f5218d9ac8ba48107f4d74cba64c
+class ComposerStaticInitCf7DeferRecaptcha
 {
     public static $files = array (
         '8d50dc88e56bace65e1e72f6017983ed' => __DIR__ . '/..' . '/freemius/wordpress-sdk/start.php',
@@ -17,7 +17,7 @@ class ComposerStaticInite7c0f5218d9ac8ba48107f4d74cba64c
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->classMap = ComposerStaticInite7c0f5218d9ac8ba48107f4d74cba64c::$classMap;
+            $loader->classMap = ComposerStaticInitCf7DeferRecaptcha::$classMap;
 
         }, null, ClassLoader::class);
     }

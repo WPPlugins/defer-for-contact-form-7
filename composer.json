@@ -1,5 +1,9 @@
 {
+    "name": "riabinin-wp-dev/cf7-defer-recaptcha",
     "require": {
         "freemius/wordpress-sdk": "^2.13"
+    },
+    "config": {
+        "autoloader-suffix": "Cf7DeferRecaptcha"
     }
 }

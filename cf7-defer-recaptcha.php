@@ -2,13 +2,14 @@
 
 /**
  * Plugin Name:       Defer for Contact Form 7
- * Description:       Снимает Contact Form 7 с критического пути рендера: переносит wp-hooks/wp-i18n в footer и грузит CSS формы асинхронно. Без ударов по PageSpeed.
- * Version:           1.1.0
+ * Plugin URI:        https://rowan-web.ru/en/blog/defer-for-contact-form-7/
+ * Description:       Takes Contact Form 7 off the critical rendering path: moves its head scripts to the footer and loads the form CSS asynchronously. No PageSpeed hit.
+ * Version:           1.2.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Requires Plugins:  contact-form-7
  * Author:            Vitalii Ryabinin
- * Author URI:        https://www.linkedin.com/in/vitalii-ryabinin
+ * Author URI:        https://rowan-web.ru/en/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       defer-for-contact-form-7
@@ -30,11 +31,11 @@ if ( function_exists( 'cf7defer_fs' ) ) {
         function cf7defer_fs() {
             global $cf7defer_fs;
             if ( !isset( $cf7defer_fs ) ) {
+                // Include Freemius SDK (Composer autoload — WP сам vendor/autoload.php не подключает).
                 require_once __DIR__ . '/vendor/autoload.php';
                 $cf7defer_fs = fs_dynamic_init( array(
                     'id'               => '32466',
                     'slug'             => 'cf7-defer-recaptcha',
-                    'premium_slug'     => 'f7-defer-recaptcha-premium',
                     'type'             => 'plugin',
                     'public_key'       => 'pk_345d7ca3687e64c48e4ed8be2f152',
                     'is_premium'       => false,
@@ -44,10 +45,11 @@ if ( function_exists( 'cf7defer_fs' ) ) {
                     'is_org_compliant' => true,
                     'menu'             => array(
                         'slug'    => 'cf7defer',
+                        'contact' => false,
+                        'support' => false,
                         'parent'  => array(
                             'slug' => 'wpcf7',
                         ),
-                        'support' => false,
                     ),
                     'is_live'          => true,
                 ) );
@@ -61,7 +63,7 @@ if ( function_exists( 'cf7defer_fs' ) ) {
         do_action( 'cf7defer_fs_loaded' );
     }
     /* ── Плагин ──────────────────────────────────────────────────────────── */
-    define( 'CF7DEFER_VERSION', '1.1.0' );
+    define( 'CF7DEFER_VERSION', '1.2.0' );
     define( 'CF7DEFER_FILE', __FILE__ );
     define( 'CF7DEFER_DIR', plugin_dir_path( __FILE__ ) );
     define( 'CF7DEFER_URL', plugin_dir_url( __FILE__ ) );
@@ -77,9 +79,16 @@ if ( function_exists( 'cf7defer_fs' ) ) {
     // наличие которого запрещает ревью Freemius).
     cf7defer_fs()->add_action( 'after_uninstall', 'cf7defer_uninstall_cleanup' );
     function cf7defer_uninstall_cleanup() {
+        global $wpdb;
         delete_option( CF7DEFER_OPTION );
         delete_option( 'cf7defer_installed_version' );
         delete_option( 'cf7defer_yandex_notice_pending' );
+        delete_option( 'cf7defer_spam_stats' );
+        delete_option( 'cf7defer_spam_log_db_version' );
+        // Журнал попаданий Pro-версии (во free таблица не создаётся — DROP IF EXISTS безвреден).
+        wp_clear_scheduled_hook( 'cf7defer_spam_log_purge' );
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
+        $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}cf7defer_spam_log" );
     }
 
     /**
@@ -88,8 +97,11 @@ if ( function_exists( 'cf7defer_fs' ) ) {
      */
     function cf7defer_defaults() {
         return apply_filters( 'cf7defer_defaults', array(
-            'defer_core' => 1,
-            'async_css'  => 1,
+            'defer_core'           => 1,
+            'async_css'            => 1,
+            'honeypot_enabled'     => 0,
+            'timetrap_enabled'     => 0,
+            'timetrap_min_seconds' => 3,
         ) );
     }
 
@@ -123,6 +135,8 @@ if ( function_exists( 'cf7defer_fs' ) ) {
             return;
         }
         require_once CF7DEFER_DIR . 'includes/defer.php';
+        require_once CF7DEFER_DIR . 'includes/stats.php';
+        require_once CF7DEFER_DIR . 'includes/antispam.php';
         if ( is_admin() ) {
             require_once CF7DEFER_DIR . 'includes/settings.php';
             cf7defer_track_upgrade();
@@ -155,7 +169,8 @@ if ( function_exists( 'cf7defer_fs' ) ) {
 
     /** Ссылка «Скрыть» под анонсом — снимает флаг без AJAX, обычным редиректом. */
     function cf7defer_dismiss_yandex_notice() {
-        if ( !isset( $_GET['cf7defer_dismiss_yandex_notice'] ) ) {
+        $dismiss = ( isset( $_GET['cf7defer_dismiss_yandex_notice'] ) ? sanitize_key( wp_unslash( $_GET['cf7defer_dismiss_yandex_notice'] ) ) : '' );
+        if ( '' === $dismiss ) {
             return;
         }
         if ( !current_user_can( 'manage_options' ) ) {
@@ -174,11 +189,11 @@ if ( function_exists( 'cf7defer_fs' ) ) {
         }
         $dismiss_url = wp_nonce_url( add_query_arg( 'cf7defer_dismiss_yandex_notice', '1' ), 'cf7defer_dismiss_yandex_notice' );
         $settings_link = '<a href="' . esc_url( admin_url( 'admin.php?page=cf7defer' ) ) . '">' . esc_html__( 'Contact → Performance', 'defer-for-contact-form-7' ) . '</a>';
-        echo '<div class="notice notice-info"><p>' . sprintf( 
+        echo '<div class="notice notice-info"><p>' . wp_kses_post( sprintf( 
             /* translators: %s: link to the plugin settings page */
             esc_html__( '“Defer for Contact Form 7” Pro now supports Yandex SmartCaptcha (invisible mode) as an alternative to Google reCAPTCHA v3 — handy for sites served from Russia. Switch providers under %s.', 'defer-for-contact-form-7' ),
             $settings_link
-         ) . '</p><p><a href="' . esc_url( $dismiss_url ) . '">' . esc_html__( 'Dismiss', 'defer-for-contact-form-7' ) . '</a></p></div>';
+         ) ) . '</p><p><a href="' . esc_url( $dismiss_url ) . '">' . esc_html__( 'Dismiss', 'defer-for-contact-form-7' ) . '</a></p></div>';
     }
 
 }

@@ -1,0 +1,91 @@
+/* Defer for Contact Form 7 — settings page (Contact → Performance). */
+
+.cf7defer-wrap .cf7defer-narrow {
+	max-width: 46em;
+}
+
+.cf7defer-wrap .notice.inline.cf7defer-narrow {
+	margin: 0 0 4px;
+}
+
+.cf7defer-pro-upsell {
+	margin-top: 28px;
+	border-top: 1px solid #dcdcde;
+	padding-top: 8px;
+}
+
+.cf7defer-pro-badge {
+	display: inline-block;
+	margin-left: 8px;
+	padding: 1px 8px;
+	border-radius: 10px;
+	background: #2271b1;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	vertical-align: middle;
+	letter-spacing: .3px;
+}
+
+.cf7defer-stats-total {
+	font-size: 14px;
+}
+
+/* Pro: captcha settings */
+.cf7defer-wrap .notice-error.inline.cf7defer-conflict {
+	margin: 0 0 10px;
+}
+
+/* Pro: spam statistics */
+.cf7defer-stats-reasons {
+	border-collapse: collapse;
+	margin: 8px 0 16px;
+}
+
+.cf7defer-stats-reasons th,
+.cf7defer-stats-reasons td {
+	padding: 4px 16px 4px 0;
+	text-align: left;
+}
+
+.cf7defer-chart {
+	display: flex;
+	align-items: flex-end;
+	gap: 2px;
+	height: 120px;
+	max-width: 46em;
+	padding: 8px 0;
+	border-bottom: 1px solid #c3c4c7;
+}
+
+.cf7defer-chart__bar {
+	flex: 1 1 0;
+	min-height: 1px;
+	background: #2271b1;
+	border-radius: 2px 2px 0 0;
+}
+
+.cf7defer-chart__bar--empty {
+	background: #dcdcde;
+}
+
+.cf7defer-chart-legend {
+	display: flex;
+	justify-content: space-between;
+	max-width: 46em;
+	color: #646970;
+	font-size: 12px;
+	margin-bottom: 16px;
+}
+
+.cf7defer-log td {
+	vertical-align: top;
+}
+
+.cf7defer-log__fields {
+	margin: 0;
+	font-family: Consolas, Monaco, monospace;
+	font-size: 12px;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
