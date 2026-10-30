@@ -1,10 +1,10 @@
 === Defer for Contact Form 7 ===
 Contributors: ryabininvitaliy
 Tags: contact form 7, performance, pagespeed, honeypot, anti-spam
-Requires at least: 6.0
+Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,10 @@ This plugin can connect to the following third-party services:
 Questions, bug reports or feature requests: the plugin's support forum on WordPress.org, or https://rowan-web.ru/en/blog/defer-for-contact-form-7/
 
 == Changelog ==
+
+= 1.2.1 =
+* Hardening: every database query now goes fully through `$wpdb->prepare()`, with table names passed as identifiers (`%i`). Requires WordPress 6.2 or later.
+* A one-time request for a review on WordPress.org, shown only on the plugin's settings page, not earlier than 14 days after installation. Any click on it hides it for good.
 
 = 1.2.0 =
 * New: honeypot field and time trap — lightweight anti-spam with no external services. Off by default.

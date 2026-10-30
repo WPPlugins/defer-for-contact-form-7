@@ -2,20 +2,21 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Defer for Contact Form 7 1.2.0\n"
+"Project-Id-Version: Defer for Contact Form 7 1.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/defer-for-contact-form-7\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-17T22:06:51+03:00\n"
+"POT-Creation-Date: 2026-10-30T16:15:48+03:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: defer-for-contact-form-7\n"
 
 #. Plugin Name of the plugin
 #: cf7-defer-recaptcha.php
+#: includes/review.php:95
 msgid "Defer for Contact Form 7"
 msgstr ""
 
@@ -39,21 +40,22 @@ msgstr ""
 msgid "https://rowan-web.ru/en/"
 msgstr ""
 
-#: cf7-defer-recaptcha.php:194
+#: cf7-defer-recaptcha.php:202
 msgid "”Defer for Contact Form 7” requires the Contact Form 7 plugin to be active. It is currently inactive, so this plugin does nothing."
 msgstr ""
 
-#: cf7-defer-recaptcha.php:246
+#: cf7-defer-recaptcha.php:254
 msgid "Contact → Performance"
 msgstr ""
 
 #. translators: %s: link to the plugin settings page
-#: cf7-defer-recaptcha.php:251
+#: cf7-defer-recaptcha.php:259
 #, php-format
 msgid "“Defer for Contact Form 7” Pro now supports Yandex SmartCaptcha (invisible mode) as an alternative to Google reCAPTCHA v3 — handy for sites served from Russia. Switch providers under %s."
 msgstr ""
 
-#: cf7-defer-recaptcha.php:254
+#: cf7-defer-recaptcha.php:262
+#: includes/review.php:111
 msgid "Dismiss"
 msgstr ""
 
@@ -61,130 +63,151 @@ msgstr ""
 msgid "Leave this field empty"
 msgstr ""
 
-#: includes/captcha__premium_only.php:368
-#: includes/settings.php:177
+#: includes/captcha__premium_only.php:378
+#: includes/settings.php:179
 msgid "Lazy Anti-Spam Captcha"
 msgstr ""
 
-#: includes/captcha__premium_only.php:372
+#: includes/captcha__premium_only.php:382
 msgid "Conflict:"
 msgstr ""
 
-#: includes/captcha__premium_only.php:373
+#: includes/captcha__premium_only.php:383
 msgid "Contact Form 7’s built-in reCAPTCHA is enabled (Contact → Integration). It loads api.js site-wide and defeats the lazy loading. Remove the keys on CF7’s “Integration” tab and use this plugin only."
 msgstr ""
 
-#: includes/captcha__premium_only.php:378
+#: includes/captcha__premium_only.php:388
 msgid "The provider’s script loads only on the first interaction with a form, and the check is server-side. Pick one provider — they are not run at the same time."
 msgstr ""
 
-#: includes/captcha__premium_only.php:382
+#: includes/captcha__premium_only.php:392
 msgid "Enable captcha protection"
 msgstr ""
 
-#: includes/captcha__premium_only.php:386
+#: includes/captcha__premium_only.php:396
 msgid "Activates protection with the provider selected below (its keys are required)."
 msgstr ""
 
-#: includes/captcha__premium_only.php:391
+#: includes/captcha__premium_only.php:401
 msgid "Provider"
 msgstr ""
 
-#: includes/captcha__premium_only.php:394
+#: includes/captcha__premium_only.php:404
 msgid "Google reCAPTCHA v3 (score-based)"
 msgstr ""
 
-#: includes/captcha__premium_only.php:395
+#: includes/captcha__premium_only.php:405
 msgid "Yandex SmartCaptcha (invisible)"
 msgstr ""
 
-#: includes/captcha__premium_only.php:402
+#: includes/captcha__premium_only.php:412
 msgid "Google reCAPTCHA v3"
 msgstr ""
 
-#: includes/captcha__premium_only.php:404
+#: includes/captcha__premium_only.php:414
 msgid "Create v3 keys at"
 msgstr ""
 
-#: includes/captcha__premium_only.php:406
+#: includes/captcha__premium_only.php:416
 msgid "Do NOT fill in reCAPTCHA on CF7’s own “Integration” tab."
 msgstr ""
 
-#: includes/captcha__premium_only.php:410
+#: includes/captcha__premium_only.php:420
 msgid "Site Key (public)"
 msgstr ""
 
-#: includes/captcha__premium_only.php:413
+#: includes/captcha__premium_only.php:423
 msgid "Defined in wp-config.php (CF7DEFER_RECAPTCHA_SITE_KEY)"
 msgstr ""
 
-#: includes/captcha__premium_only.php:420
+#: includes/captcha__premium_only.php:430
 msgid "Secret Key"
 msgstr ""
 
-#: includes/captcha__premium_only.php:423
+#: includes/captcha__premium_only.php:433
 msgid "Defined in wp-config.php (CF7DEFER_RECAPTCHA_SECRET_KEY)"
 msgstr ""
 
-#: includes/captcha__premium_only.php:426
-#: includes/captcha__premium_only.php:484
+#: includes/captcha__premium_only.php:436
+#: includes/captcha__premium_only.php:494
 msgid "Stored in the database as plain text. For production, defining it as a constant in wp-config.php is safer."
 msgstr ""
 
-#: includes/captcha__premium_only.php:431
+#: includes/captcha__premium_only.php:441
 msgid "Score threshold"
 msgstr ""
 
-#: includes/captcha__premium_only.php:434
+#: includes/captcha__premium_only.php:444
 msgid "Submissions scoring below the threshold are flagged as spam. Default 0.5 (1.0 = almost certainly human, 0.0 = bot)."
 msgstr ""
 
-#: includes/captcha__premium_only.php:438
+#: includes/captcha__premium_only.php:448
 msgid "Action name"
 msgstr ""
 
-#: includes/captcha__premium_only.php:441
+#: includes/captcha__premium_only.php:451
 msgid "Shown in the Google admin console as “Action”. Default: cf7."
 msgstr ""
 
-#: includes/captcha__premium_only.php:445
+#: includes/captcha__premium_only.php:455
 msgid "Hide the reCAPTCHA badge"
 msgstr ""
 
-#: includes/captcha__premium_only.php:449
+#: includes/captcha__premium_only.php:459
 msgid "Hides the floating badge and adds a text disclaimer below the form (required by Google ToS when the badge is hidden)."
 msgstr ""
 
-#: includes/captcha__premium_only.php:457
+#: includes/captcha__premium_only.php:467
 msgid "Yandex SmartCaptcha"
 msgstr ""
 
-#: includes/captcha__premium_only.php:459
+#: includes/captcha__premium_only.php:469
 msgid "Create a key at"
 msgstr ""
 
-#: includes/captcha__premium_only.php:461
+#: includes/captcha__premium_only.php:471
 msgid "(SmartCaptcha service) and add this site’s domain to the allowed list there. Invisible mode is automatic — no extra widget is shown unless the visitor looks suspicious."
 msgstr ""
 
-#: includes/captcha__premium_only.php:464
+#: includes/captcha__premium_only.php:474
 msgid "SmartCaptcha loads its own Yandex Metrika script and shows its own “data processing policy” link — this happens automatically and isn’t configurable here. Make sure your site’s privacy policy mentions this."
 msgstr ""
 
-#: includes/captcha__premium_only.php:468
+#: includes/captcha__premium_only.php:478
 msgid "Client key (public)"
 msgstr ""
 
-#: includes/captcha__premium_only.php:471
+#: includes/captcha__premium_only.php:481
 msgid "Defined in wp-config.php (CF7DEFER_YANDEX_SITE_KEY)"
 msgstr ""
 
-#: includes/captcha__premium_only.php:478
+#: includes/captcha__premium_only.php:488
 msgid "Server key"
 msgstr ""
 
-#: includes/captcha__premium_only.php:481
+#: includes/captcha__premium_only.php:491
 msgid "Defined in wp-config.php (CF7DEFER_YANDEX_SECRET_KEY)"
+msgstr ""
+
+#. translators: %d: number of days the plugin has been active.
+#: includes/review.php:99
+#, php-format
+msgid "has kept Contact Form 7 off the critical path for %d day."
+msgid_plural "has kept Contact Form 7 off the critical path for %d days."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/review.php:104
+msgid "If it’s useful, a short review on WordPress.org helps other site owners find it. It takes a minute."
+msgstr ""
+
+#: includes/review.php:106
+#: includes/review.php:107
+msgid "Leave a review"
+msgstr ""
+
+#: includes/review.php:108
+msgid "I already did"
 msgstr ""
 
 #: includes/settings.php:20
@@ -203,79 +226,79 @@ msgstr ""
 msgid "CF7 Performance — Defer"
 msgstr ""
 
-#: includes/settings.php:98
+#: includes/settings.php:100
 msgid "Take CF7 off the critical rendering path"
 msgstr ""
 
-#: includes/settings.php:101
+#: includes/settings.php:103
 msgid "Move wp-hooks/wp-i18n to the footer"
 msgstr ""
 
-#: includes/settings.php:105
+#: includes/settings.php:107
 msgid "Removes the first-paint block caused by CF7’s dependency scripts. Safe on every page."
 msgstr ""
 
-#: includes/settings.php:110
+#: includes/settings.php:112
 msgid "Async-load CF7 CSS"
 msgstr ""
 
-#: includes/settings.php:114
+#: includes/settings.php:116
 msgid "Form styles load via media=print + onload. The form may flash unstyled for ~50 ms — no effect on logic."
 msgstr ""
 
-#: includes/settings.php:120
+#: includes/settings.php:122
 msgid "Lightweight anti-spam"
 msgstr ""
 
-#: includes/settings.php:122
+#: includes/settings.php:124
 msgid "No external services and no extra requests. Both checks are off by default — turn them on if you don’t already use another anti-spam plugin for your forms."
 msgstr ""
 
-#: includes/settings.php:126
+#: includes/settings.php:128
 msgid "Honeypot field"
 msgstr ""
 
-#: includes/settings.php:130
+#: includes/settings.php:132
 msgid "Adds a field hidden from visitors to every form. Bots fill it in — such submissions are marked as spam."
 msgstr ""
 
-#: includes/settings.php:135
+#: includes/settings.php:137
 msgid "Time trap"
 msgstr ""
 
-#: includes/settings.php:139
+#: includes/settings.php:141
 msgid "Marks as spam submissions sent faster than a human could fill in the form, and submissions from clients without JavaScript."
 msgstr ""
 
-#: includes/settings.php:143
+#: includes/settings.php:145
 msgid "Minimum time on page before sending, seconds:"
 msgstr ""
 
-#: includes/settings.php:147
+#: includes/settings.php:149
 msgid "Default 3. Works with page caching: the time is measured in the visitor’s browser."
 msgstr ""
 
-#: includes/settings.php:182
+#: includes/settings.php:184
 msgid "Spam protection without a PageSpeed hit: choose Google reCAPTCHA v3 or Yandex SmartCaptcha (invisible, works reliably from Russia) — the provider’s script loads only on the first interaction with a form, and the check is server-side."
 msgstr ""
 
-#: includes/settings.php:196
+#: includes/settings.php:198
 msgid "Blocked spam"
 msgstr ""
 
 #. translators: 1: number of blocked submissions, 2: date counting started
-#: includes/settings.php:202
+#: includes/settings.php:204
 #, php-format
 msgid "%1$s spam submission blocked since %2$s."
 msgid_plural "%1$s spam submissions blocked since %2$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/settings.php:207
+#: includes/settings.php:209
 msgid "Nothing blocked yet. Submissions stopped by the honeypot, the time trap or the captcha are counted here."
 msgstr ""
 
-#: includes/settings.php:217
+#: includes/settings.php:219
 msgid "Breakdown by reason, a 30-day chart and a log of what bots typed into your forms."
 msgstr ""
 

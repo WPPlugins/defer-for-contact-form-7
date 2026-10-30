@@ -92,6 +92,8 @@ function cf7defer_render_page()
     <div class="wrap cf7defer-wrap">
         <h1><?php esc_html_e('CF7 Performance — Defer', 'defer-for-contact-form-7'); ?></h1>
 
+        <?php cf7defer_review_render(); ?>
+
         <form method="post" action="options.php">
             <?php settings_fields('cf7defer_group'); ?>
 

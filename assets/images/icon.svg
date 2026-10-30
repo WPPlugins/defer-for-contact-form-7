@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Defer for Contact Form 7">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2e1065"/>
+      <stop offset="1" stop-color="#5b21b6"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#160630" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- background -->
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="url(#bg)"/>
+
+  <!-- envelope (the form / mail) -->
+  <g filter="url(#sh)">
+    <rect x="44" y="76" width="168" height="104" rx="18" fill="#ffffff"/>
+    <path d="M54 84 L128 140 L202 84" fill="none" stroke="#6d28d9" stroke-width="12"
+          stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- lightning badge (speed / defer) -->
+  <g filter="url(#sh)">
+    <circle cx="198" cy="182" r="40" fill="#fbbf24" stroke="#ffffff" stroke-width="6"/>
+    <g transform="translate(170.4,154.4) scale(2.3)">
+      <path d="M7 2 v11 h3 v9 l7 -12 h-4 l4 -8 z" fill="#2e1065"/>
+    </g>
+  </g>
+</svg>

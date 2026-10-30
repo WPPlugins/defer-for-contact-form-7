@@ -4,8 +4,8 @@
  * Plugin Name:       Defer for Contact Form 7
  * Plugin URI:        https://rowan-web.ru/en/blog/defer-for-contact-form-7/
  * Description:       Takes Contact Form 7 off the critical rendering path: moves its head scripts to the footer and loads the form CSS asynchronously. No PageSpeed hit.
- * Version:           1.2.0
- * Requires at least: 6.0
+ * Version:           1.2.1
+ * Requires at least: 6.2
  * Requires PHP:      7.4
  * Requires Plugins:  contact-form-7
  * Author:            Vitalii Ryabinin
@@ -63,7 +63,7 @@ if ( function_exists( 'cf7defer_fs' ) ) {
         do_action( 'cf7defer_fs_loaded' );
     }
     /* ── Плагин ──────────────────────────────────────────────────────────── */
-    define( 'CF7DEFER_VERSION', '1.2.0' );
+    define( 'CF7DEFER_VERSION', '1.2.1' );
     define( 'CF7DEFER_FILE', __FILE__ );
     define( 'CF7DEFER_DIR', plugin_dir_path( __FILE__ ) );
     define( 'CF7DEFER_URL', plugin_dir_url( __FILE__ ) );
@@ -85,10 +85,11 @@ if ( function_exists( 'cf7defer_fs' ) ) {
         delete_option( 'cf7defer_yandex_notice_pending' );
         delete_option( 'cf7defer_spam_stats' );
         delete_option( 'cf7defer_spam_log_db_version' );
+        delete_option( 'cf7defer_review' );
         // Журнал попаданий Pro-версии (во free таблица не создаётся — DROP IF EXISTS безвреден).
         wp_clear_scheduled_hook( 'cf7defer_spam_log_purge' );
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
-        $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}cf7defer_spam_log" );
+        $wpdb->query( $wpdb->prepare( 'DROP TABLE IF EXISTS %i', $wpdb->prefix . 'cf7defer_spam_log' ) );
     }
 
     /**
@@ -128,6 +129,20 @@ if ( function_exists( 'cf7defer_fs' ) ) {
     /**
      * Бутстрап: грузим модули только при активном CF7. Иначе — admin notice и тишина.
      */
+    // Отсчёт 14 дней до просьбы об отзыве (includes/review.php) — с момента активации.
+    register_activation_hook( __FILE__, 'cf7defer_activate' );
+    function cf7defer_activate() {
+        add_option(
+            'cf7defer_review',
+            array(
+                'installed_at' => time(),
+                'done'         => false,
+            ),
+            '',
+            false
+        );
+    }
+
     add_action( 'plugins_loaded', 'cf7defer_bootstrap' );
     function cf7defer_bootstrap() {
         if ( !cf7defer_cf7_active() ) {
@@ -139,6 +154,7 @@ if ( function_exists( 'cf7defer_fs' ) ) {
         require_once CF7DEFER_DIR . 'includes/antispam.php';
         if ( is_admin() ) {
             require_once CF7DEFER_DIR . 'includes/settings.php';
+            require_once CF7DEFER_DIR . 'includes/review.php';
             cf7defer_track_upgrade();
             add_action( 'admin_init', 'cf7defer_dismiss_yandex_notice' );
             add_action( 'admin_notices', 'cf7defer_yandex_notice' );
