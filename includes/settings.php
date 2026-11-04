@@ -2,7 +2,7 @@
 defined('ABSPATH') || exit;
 
 /**
- * Settings page: a submenu under the Contact Form 7 menu (slug "wpcf7").
+ * Settings page: a submenu under the Contact Form 7 menu ("wpcf7-dashboard" since CF7 6.2, "wpcf7" before).
  * Uses the standard Settings API; everything lives in one option array CF7DEFER_OPTION.
  *
  * Free/Pro: этот файл попадает во free-сборку, поэтому здесь НЕТ проверок лицензии
@@ -16,7 +16,7 @@ add_action('admin_menu', 'cf7defer_admin_menu', 20);
 function cf7defer_admin_menu()
 {
     $hook = add_submenu_page(
-        'wpcf7',                          // parent — the CF7 menu
+        cf7defer_cf7_menu_parent(),       // parent — the CF7 menu (see the main plugin file)
         __('Defer', 'defer-for-contact-form-7'),         // page title
         __('Performance', 'defer-for-contact-form-7'),   // menu label
         'manage_options',

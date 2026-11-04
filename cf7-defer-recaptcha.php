@@ -4,7 +4,7 @@
  * Plugin Name:       Defer for Contact Form 7
  * Plugin URI:        https://rowan-web.ru/en/blog/defer-for-contact-form-7/
  * Description:       Takes Contact Form 7 off the critical rendering path: moves its head scripts to the footer and loads the form CSS asynchronously. No PageSpeed hit.
- * Version:           1.2.1
+ * Version:           1.2.2
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Requires Plugins:  contact-form-7
@@ -22,6 +22,43 @@ if ( function_exists( 'cf7defer_fs' ) ) {
     // basename, не запуская плагин повторно (иначе redeclare-фаталы).
     cf7defer_fs()->set_basename( false, __FILE__ );
 } else {
+    /**
+     * Родительский пункт меню Contact Form 7 для нашей страницы настроек.
+     *
+     * CF7 6.2 перенесла верхнее меню «Contact» с 'wpcf7' на 'wpcf7-dashboard' ('wpcf7'
+     * остался подпунктом «Contact Forms»). Подпункт со старым родителем WordPress не
+     * показывает — «Performance» пропадал из меню, хотя по прямой ссылке открывался.
+     *
+     * Значение нужно уже конфигу Freemius, а он выполняется при загрузке этого файла:
+     * папка cf7-defer-recaptcha грузится раньше contact-form-7, так что ни функций, ни
+     * констант CF7 ещё нет — версию берём из заголовка её главного файла. Результат
+     * кешируется, чтобы Freemius и add_submenu_page() гарантированно совпали.
+     */
+    function cf7defer_cf7_menu_parent() {
+        static $parent = null;
+        if ( null !== $parent ) {
+            return $parent;
+        }
+        $version = ( defined( 'WPCF7_VERSION' ) ? WPCF7_VERSION : '' );
+        if ( '' === $version ) {
+            $plugins = (array) get_option( 'active_plugins', array() );
+            if ( is_multisite() ) {
+                $plugins = array_merge( $plugins, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
+            }
+            foreach ( $plugins as $plugin ) {
+                if ( 'wp-contact-form-7.php' === basename( $plugin ) && is_readable( WP_PLUGIN_DIR . '/' . $plugin ) ) {
+                    $data = get_file_data( WP_PLUGIN_DIR . '/' . $plugin, array(
+                        'Version' => 'Version',
+                    ) );
+                    $version = $data['Version'];
+                    break;
+                }
+            }
+        }
+        $parent = ( '' !== $version && version_compare( $version, '6.2', '>=' ) ? 'wpcf7-dashboard' : 'wpcf7' );
+        return $parent;
+    }
+
     /* ── Freemius SDK ────────────────────────────────────────────────────────
      * Лицензирование / обновления / опт-ин и гейтинг платных фич.
      * SDK подключается через Composer-autoload (vendor/). vendor ОБЯЗАН быть в zip.
@@ -48,7 +85,7 @@ if ( function_exists( 'cf7defer_fs' ) ) {
                         'contact' => false,
                         'support' => false,
                         'parent'  => array(
-                            'slug' => 'wpcf7',
+                            'slug' => cf7defer_cf7_menu_parent(),
                         ),
                     ),
                     'is_live'          => true,
@@ -63,7 +100,7 @@ if ( function_exists( 'cf7defer_fs' ) ) {
         do_action( 'cf7defer_fs_loaded' );
     }
     /* ── Плагин ──────────────────────────────────────────────────────────── */
-    define( 'CF7DEFER_VERSION', '1.2.1' );
+    define( 'CF7DEFER_VERSION', '1.2.2' );
     define( 'CF7DEFER_FILE', __FILE__ );
     define( 'CF7DEFER_DIR', plugin_dir_path( __FILE__ ) );
     define( 'CF7DEFER_URL', plugin_dir_url( __FILE__ ) );

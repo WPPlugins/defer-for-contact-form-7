@@ -4,7 +4,7 @@ Tags: contact form 7, performance, pagespeed, honeypot, anti-spam
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.1
+Stable tag: 1.2.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,10 @@ This plugin can connect to the following third-party services:
 Questions, bug reports or feature requests: the plugin's support forum on WordPress.org, or https://rowan-web.ru/en/blog/defer-for-contact-form-7/
 
 == Changelog ==
+
+= 1.2.2 =
+* Fix: the plugin's settings page (Contact → Performance) is shown in the admin menu again with Contact Form 7 6.2 and later, which moved its top-level menu.
+* Updated Russian translation.
 
 = 1.2.1 =
 * Hardening: every database query now goes fully through `$wpdb->prepare()`, with table names passed as identifiers (`%i`). Requires WordPress 6.2 or later.
