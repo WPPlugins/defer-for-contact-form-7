@@ -4,7 +4,7 @@
  * Plugin Name:       Defer for Contact Form 7
  * Plugin URI:        https://rowan-web.ru/en/blog/defer-for-contact-form-7/
  * Description:       Takes Contact Form 7 off the critical rendering path: moves its head scripts to the footer and loads the form CSS asynchronously. No PageSpeed hit.
- * Version:           1.2.2
+ * Version:           1.3.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Requires Plugins:  contact-form-7
@@ -100,7 +100,7 @@ if ( function_exists( 'cf7defer_fs' ) ) {
         do_action( 'cf7defer_fs_loaded' );
     }
     /* ── Плагин ──────────────────────────────────────────────────────────── */
-    define( 'CF7DEFER_VERSION', '1.2.2' );
+    define( 'CF7DEFER_VERSION', '1.3.0' );
     define( 'CF7DEFER_FILE', __FILE__ );
     define( 'CF7DEFER_DIR', plugin_dir_path( __FILE__ ) );
     define( 'CF7DEFER_URL', plugin_dir_url( __FILE__ ) );
@@ -123,6 +123,16 @@ if ( function_exists( 'cf7defer_fs' ) ) {
         delete_option( 'cf7defer_spam_stats' );
         delete_option( 'cf7defer_spam_log_db_version' );
         delete_option( 'cf7defer_review' );
+        delete_option( 'cf7defer_update_notice' );
+        delete_metadata(
+            'user',
+            0,
+            'cf7defer_notice_dismissed',
+            '',
+            true
+        );
+        // Резервные копии шаблонов форм до чистки тегов [yandex_captcha] (Pro).
+        delete_post_meta_by_key( '_cf7defer_form_backup' );
         // Журнал попаданий Pro-версии (во free таблица не создаётся — DROP IF EXISTS безвреден).
         wp_clear_scheduled_hook( 'cf7defer_spam_log_purge' );
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange
@@ -189,12 +199,13 @@ if ( function_exists( 'cf7defer_fs' ) ) {
         require_once CF7DEFER_DIR . 'includes/defer.php';
         require_once CF7DEFER_DIR . 'includes/stats.php';
         require_once CF7DEFER_DIR . 'includes/antispam.php';
+        require_once CF7DEFER_DIR . 'includes/migrate.php';
         if ( is_admin() ) {
             require_once CF7DEFER_DIR . 'includes/settings.php';
             require_once CF7DEFER_DIR . 'includes/review.php';
+            require_once CF7DEFER_DIR . 'includes/class-cf7defer-update-notice.php';
+            CF7Defer_Update_Notice::init();
             cf7defer_track_upgrade();
-            add_action( 'admin_init', 'cf7defer_dismiss_yandex_notice' );
-            add_action( 'admin_notices', 'cf7defer_yandex_notice' );
         }
     }
 
@@ -206,47 +217,18 @@ if ( function_exists( 'cf7defer_fs' ) ) {
     }
 
     /**
-     * Фиксируем версию, с которой апгрейднулись. Если она старше 1.1.0 (до Яндекс
-     * SmartCaptcha) — ставим флаг «показать анонс». На свежих установках версии ещё
-     * нет — просто фиксируем текущую, без анонса (апгрейдить не с чего).
+     * Фиксируем версию, с которой обновились, и отдаём её окну «Спасибо за обновление»
+     * (includes/class-cf7defer-update-notice.php). На свежих установках версии ещё нет —
+     * просто фиксируем текущую, без окна (обновляться не с чего).
      */
     function cf7defer_track_upgrade() {
         $installed = get_option( 'cf7defer_installed_version' );
-        if ( $installed && version_compare( $installed, '1.1.0', '<' ) ) {
-            update_option( 'cf7defer_yandex_notice_pending', 1 );
-        }
         if ( $installed !== CF7DEFER_VERSION ) {
+            CF7Defer_Update_Notice::on_upgrade( $installed, CF7DEFER_VERSION );
             update_option( 'cf7defer_installed_version', CF7DEFER_VERSION );
+            // Анонс Яндекс SmartCaptcha из 1.1.0 показывался на всех экранах — заменён окном обновления.
+            delete_option( 'cf7defer_yandex_notice_pending' );
         }
-    }
-
-    /** Ссылка «Скрыть» под анонсом — снимает флаг без AJAX, обычным редиректом. */
-    function cf7defer_dismiss_yandex_notice() {
-        $dismiss = ( isset( $_GET['cf7defer_dismiss_yandex_notice'] ) ? sanitize_key( wp_unslash( $_GET['cf7defer_dismiss_yandex_notice'] ) ) : '' );
-        if ( '' === $dismiss ) {
-            return;
-        }
-        if ( !current_user_can( 'manage_options' ) ) {
-            return;
-        }
-        check_admin_referer( 'cf7defer_dismiss_yandex_notice' );
-        delete_option( 'cf7defer_yandex_notice_pending' );
-        wp_safe_redirect( remove_query_arg( array('cf7defer_dismiss_yandex_notice', '_wpnonce') ) );
-        exit;
-    }
-
-    /** Анонс для апгрейдеров: в Pro появился второй провайдер капчи — Яндекс SmartCaptcha. */
-    function cf7defer_yandex_notice() {
-        if ( !current_user_can( 'manage_options' ) || !get_option( 'cf7defer_yandex_notice_pending' ) ) {
-            return;
-        }
-        $dismiss_url = wp_nonce_url( add_query_arg( 'cf7defer_dismiss_yandex_notice', '1' ), 'cf7defer_dismiss_yandex_notice' );
-        $settings_link = '<a href="' . esc_url( admin_url( 'admin.php?page=cf7defer' ) ) . '">' . esc_html__( 'Contact → Performance', 'defer-for-contact-form-7' ) . '</a>';
-        echo '<div class="notice notice-info"><p>' . wp_kses_post( sprintf( 
-            /* translators: %s: link to the plugin settings page */
-            esc_html__( '“Defer for Contact Form 7” Pro now supports Yandex SmartCaptcha (invisible mode) as an alternative to Google reCAPTCHA v3 — handy for sites served from Russia. Switch providers under %s.', 'defer-for-contact-form-7' ),
-            $settings_link
-         ) ) . '</p><p><a href="' . esc_url( $dismiss_url ) . '">' . esc_html__( 'Dismiss', 'defer-for-contact-form-7' ) . '</a></p></div>';
     }
 
 }

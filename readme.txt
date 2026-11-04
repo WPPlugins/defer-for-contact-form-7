@@ -1,10 +1,10 @@
 === Defer for Contact Form 7 ===
 Contributors: ryabininvitaliy
-Tags: contact form 7, performance, pagespeed, honeypot, anti-spam
+Tags: contact form 7, performance, pagespeed, anti-spam, turnstile
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.2
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,6 +38,9 @@ Defer for Contact Form 7 Pro adds lazy-loaded anti-spam captcha — spam protect
 
 * **Google reCAPTCHA v3** — score-based. api.js loads only on the first interaction with a form, so it never appears in Lighthouse/PSI. The score check is server-side; a fresh single-use token is fetched for every submission. The badge is hidden with the required Google disclaimer (GDPR-friendly); configurable score threshold and action label.
 * **Yandex SmartCaptcha** — invisible mode, no widget shown unless the visitor looks suspicious. Same lazy-loading approach, binary server-side check. A practical alternative for sites served from Russia, where Google's services aren't always reliable.
+* **Cloudflare Turnstile** — privacy-friendly and free; a "Verify you are human" checkbox appears under the form only if Cloudflare needs it. Same lazy-loading approach, binary server-side check. The site does not have to be on Cloudflare.
+
+**Switch from another captcha in one click.** If the site already uses Contact Form 7's built-in reCAPTCHA or Turnstile, or the "Captcha by Yandex for Contact Form 7" plugin, the settings page offers to move their keys over. All of them load their script on every page of the site; after the switch the captcha loads only when a visitor starts filling in a form. The keys on CF7's "Integration" tab are cleared at the same time, leftover `[yandex_captcha]` tags in forms are hidden (and can be removed with one more click).
 
 Pro also adds detailed spam statistics: a breakdown by reason (honeypot, time trap, captcha), a 30-day chart and a log of what bots typed into your forms. The log stores no IP addresses, cuts every value to 100 characters and keeps entries for 30 days.
 
@@ -66,9 +69,13 @@ The deferring, async CSS, honeypot and time trap features make no external reque
 
 It can run alongside other checks, but there is no need to double up — that's why both checks are off by default. Turn them on only if your forms are not protected yet.
 
-= Does this support Yandex SmartCaptcha? =
+= Does this support Yandex SmartCaptcha and Cloudflare Turnstile? =
 
-Yes, in the Pro version — as an alternative to Google reCAPTCHA v3. Choose the provider under Contact → Performance; only one is active at a time.
+Yes, in the Pro version — as alternatives to Google reCAPTCHA v3. Choose the provider under Contact → Performance; only one is active at a time.
+
+= I already use Contact Form 7's built-in reCAPTCHA or Turnstile. Do I have to set everything up again? =
+
+No. The free version tells you on its settings page when one of them (or the "Captcha by Yandex for Contact Form 7" plugin) is active and loads its script on every page. The Pro version moves the keys over in one click.
 
 == Screenshots ==
 
@@ -81,12 +88,21 @@ This plugin can connect to the following third-party services:
 * **Freemius** (free and Pro) — licensing, updates and the optional usage-data opt-in. Nothing is sent unless the site administrator opts in (or activates a Pro license). When enabled, it sends the site URL, WordPress/PHP/plugin versions and the administrator's name and email. [Terms](https://freemius.com/terms/), [Privacy Policy](https://freemius.com/privacy/).
 * **Google reCAPTCHA v3** (Pro only, when selected and configured) — the visitor's browser loads `https://www.google.com/recaptcha/api.js` on the first interaction with a form; on submit the site sends the captcha token and the visitor's IP address to `https://www.google.com/recaptcha/api/siteverify`. [Terms](https://policies.google.com/terms), [Privacy Policy](https://policies.google.com/privacy).
 * **Yandex SmartCaptcha** (Pro only, when selected and configured) — the visitor's browser loads `https://smartcaptcha.cloud.yandex.ru/captcha.js` on the first interaction with a form; on submit the site sends the captcha token and the visitor's IP address to `https://smartcaptcha.cloud.yandex.ru/validate`. [Terms](https://yandex.ru/legal/cloud_termsofuse/), [Data processing notice](https://yandex.ru/legal/smartcaptcha_notice/).
+* **Cloudflare Turnstile** (Pro only, when selected and configured) — the visitor's browser loads `https://challenges.cloudflare.com/turnstile/v0/api.js` on the first interaction with a form; on submit the site sends the captcha token and the visitor's IP address to `https://challenges.cloudflare.com/turnstile/v0/siteverify`. [Terms](https://www.cloudflare.com/website-terms/), [Privacy Policy](https://www.cloudflare.com/privacypolicy/), [Turnstile privacy addendum](https://www.cloudflare.com/turnstile-privacy-policy/).
 
 == Support ==
 
 Questions, bug reports or feature requests: the plugin's support forum on WordPress.org, or https://rowan-web.ru/en/blog/defer-for-contact-form-7/
 
 == Changelog ==
+
+= 1.3.0 =
+* Pro: Cloudflare Turnstile as a third captcha provider, loaded lazily like the others.
+* Pro: one-click switch from Contact Form 7's built-in reCAPTCHA or Turnstile and from the "Captcha by Yandex for Contact Form 7" plugin: keys are moved over and CF7's own integration is turned off.
+* Pro: the form no longer gives up after 10 seconds while the visitor is solving a visible captcha challenge (Yandex SmartCaptcha, Turnstile).
+* New: the settings page tells you when another captcha loads its script on every page of the site.
+* Leftover `[yandex_captcha]` tags are hidden in forms after "Captcha by Yandex" is deactivated.
+* After an update with notable changes, a short dismissible "Thanks for updating" notice with a link to the release notes appears once — only on the Plugins screen and the plugin's settings page. It replaces the 1.1.0 announcement that was shown on every admin screen.
 
 = 1.2.2 =
 * Fix: the plugin's settings page (Contact → Performance) is shown in the admin menu again with Contact Form 7 6.2 and later, which moved its top-level menu.

@@ -1,0 +1,20 @@
+/* Defer for Contact Form 7 — "Thanks for updating" notice (Plugins screen and the plugin's page). */
+
+.cf7defer-update-notice .cf7defer-update-notice__title {
+	font-size: 14px;
+}
+
+.cf7defer-update-notice .cf7defer-update-notice__list {
+	list-style: disc;
+	margin: 0 0 4px 1.5em;
+	max-width: 60em;
+}
+
+.cf7defer-update-notice .cf7defer-update-notice__sep {
+	margin: 0 6px;
+	color: #8c8f94;
+}
+
+.cf7defer-update-notice .cf7defer-update-notice__pro {
+	color: #646970;
+}

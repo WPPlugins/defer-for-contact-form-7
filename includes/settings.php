@@ -26,6 +26,7 @@ function cf7defer_admin_menu()
 
     if ($hook) {
         add_action('admin_print_styles-' . $hook, 'cf7defer_admin_assets');
+        CF7Defer_Update_Notice::add_screen($hook);
     }
 }
 
@@ -93,6 +94,8 @@ function cf7defer_render_page()
         <h1><?php esc_html_e('CF7 Performance — Defer', 'defer-for-contact-form-7'); ?></h1>
 
         <?php cf7defer_review_render(); ?>
+
+        <?php cf7defer_render_migration(); ?>
 
         <form method="post" action="options.php">
             <?php settings_fields('cf7defer_group'); ?>
@@ -181,7 +184,7 @@ function cf7defer_render_captcha_upsell()
         </h2>
         <div class="notice notice-info inline cf7defer-narrow">
             <p>
-                <?php esc_html_e('Spam protection without a PageSpeed hit: choose Google reCAPTCHA v3 or Yandex SmartCaptcha (invisible, works reliably from Russia) — the provider’s script loads only on the first interaction with a form, and the check is server-side.', 'defer-for-contact-form-7'); ?>
+                <?php esc_html_e('Spam protection without a PageSpeed hit: choose Google reCAPTCHA v3, Yandex SmartCaptcha (invisible, works reliably from Russia) or Cloudflare Turnstile — the provider’s script loads only on the first interaction with a form, and the check is server-side.', 'defer-for-contact-form-7'); ?>
                 <?php cf7defer_upgrade_link(); ?>
             </p>
         </div>

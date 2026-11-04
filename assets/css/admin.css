@@ -31,11 +31,6 @@
 	font-size: 14px;
 }
 
-/* Pro: captcha settings */
-.cf7defer-wrap .notice-error.inline.cf7defer-conflict {
-	margin: 0 0 10px;
-}
-
 /* Pro: spam statistics */
 .cf7defer-stats-reasons {
 	border-collapse: collapse;
@@ -172,4 +167,26 @@
 	.cf7defer-review .description {
 		clear: both;
 	}
+}
+
+/* Another captcha found (free notice / Pro migration) */
+.cf7defer-wrap .notice.inline.cf7defer-migration {
+	margin: 16px 0 20px;
+}
+
+.cf7defer-migration h2 {
+	margin: 12px 0 4px;
+}
+
+.cf7defer-migration__item + .cf7defer-migration__item {
+	border-top: 1px solid #f0c33c;
+	margin-top: 8px;
+}
+
+.cf7defer-migration__code {
+	margin: 4px 0 12px;
+	padding: 8px 10px;
+	background: #f6f7f7;
+	white-space: pre-wrap;
+	word-break: break-all;
 }
