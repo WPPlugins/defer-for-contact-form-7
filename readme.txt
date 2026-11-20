@@ -4,13 +4,15 @@ Tags: contact form 7, performance, pagespeed, anti-spam, turnstile
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Takes Contact Form 7 off the critical rendering path: moves its head scripts to the footer and loads the form CSS asynchronously. No PageSpeed hit.
 
 == Description ==
+
+[Plugin page / documentation](https://rowan-web.ru/en/plugins/defer-for-contact-form-7/)
 
 On every page Contact Form 7 loads its dependencies (wp-hooks, wp-i18n) and its CSS into the `<head>`, blocking first paint. This plugin fixes that:
 
@@ -65,6 +67,10 @@ The plugin's own tiny scripts (time trap, Pro captcha loader) are marked so that
 
 The deferring, async CSS, honeypot and time trap features make no external requests. The only external service in the free version is the optional Freemius opt-in — see "External services" below. Blocked-spam counters are stored in your own database and contain no submission content.
 
+= Does Protection status test my keys or contact the captcha provider? =
+
+No. It shows saved settings, missing keys, active parallel integrations and recorded server verification issues. Both keys being present does not prove they are valid. Opening settings makes no verification requests. A later recognized provider response marks communication as recovered, even if the token was rejected. The history stores only a provider, fixed error category and timestamps; no keys, tokens, IPs or form data. Browser script failures are not collected.
+
 = Will the honeypot conflict with my other anti-spam plugin? =
 
 It can run alongside other checks, but there is no need to double up — that's why both checks are off by default. Turn them on only if your forms are not protected yet.
@@ -76,6 +82,22 @@ Yes, in the Pro version — as alternatives to Google reCAPTCHA v3. Choose the p
 = I already use Contact Form 7's built-in reCAPTCHA or Turnstile. Do I have to set everything up again? =
 
 No. The free version tells you on its settings page when one of them (or the "Captcha by Yandex for Contact Form 7" plugin) is active and loads its script on every page. The Pro version moves the keys over in one click.
+
+= CF7 warns about unsafe email configuration with a custom captcha =
+
+With configured and enabled Pro captcha, the plugin suppresses only CF7's
+"unsafe email without protection" warning. Other mail errors remain visible.
+When protection is disabled, keys are missing or Pro is unavailable, the warning
+returns. Saved checks refresh on the next administrator request, in batches of
+20 forms with WP-Cron continuation. Honeypot and time trap alone do not hide it.
+
+= Can my theme show a loader while captcha gets a token? =
+
+Pro adds the `cf7defer-captcha-pending` class to the submitted form and emits the
+bubbling events `cf7defercaptchastart` and `cf7defercaptchaend`. The end event also
+reports `event.detail.status` (`success`, `error` or `timeout`) and `event.detail.provider`,
+without exposing the token. The class is removed before CF7 resumes sending; CF7's own
+spinner is still controlled by CF7.
 
 == Screenshots ==
 
@@ -92,9 +114,20 @@ This plugin can connect to the following third-party services:
 
 == Support ==
 
-Questions, bug reports or feature requests: the plugin's support forum on WordPress.org, or https://rowan-web.ru/en/blog/defer-for-contact-form-7/
+Questions, bug reports or feature requests: the plugin's support forum on WordPress.org, or https://rowan-web.ru/en/plugins/defer-for-contact-form-7/
+
+Background article: https://rowan-web.ru/en/blog/defer-for-contact-form-7/
 
 == Changelog ==
+
+= 1.4.0 =
+* Protection status shows configuration, parallel captcha integrations and recorded server failures/recovery without making verification requests when settings open.
+* Product and documentation links now point to the new plugin page, with localized RU/EN admin links.
+* Refreshed RowanWeb settings, captcha and spam statistics cards, with accessible 36px controls and mobile layouts.
+* Confirmation dialogs for captcha migration, old tag cleanup, deactivation and statistics reset; clear result messages.
+* Pro: configured captcha protection is recognized by CF7's mail configuration validator. Saved checks refresh automatically after protection changes; unrelated errors remain visible.
+* Pro: themes can use the cf7defer-captcha-pending class and cf7defercaptchastart/cf7defercaptchaend events while waiting for a token.
+* Hardened malformed input handling and provider HTTP redirect validation.
 
 = 1.3.0 =
 * Pro: Cloudflare Turnstile as a third captcha provider, loaded lazily like the others.

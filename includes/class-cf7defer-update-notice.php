@@ -118,7 +118,7 @@ final class CF7Defer_Update_Notice
         }
         $notes = cf7defer_release_notes();
         // Во free — одна неброская ссылка на Pro; в Pro её нет (тот же признак, что и на странице настроек).
-        $upgrade_url = has_action('cf7defer_render_pro_captcha') ? '' : apply_filters('cf7defer_upgrade_url', '');
+        $pro_url = has_action('cf7defer_render_pro_captcha') ? '' : cf7defer_product_url(true);
         ?>
         <div class="notice notice-info is-dismissible cf7defer-update-notice">
             <p class="cf7defer-update-notice__title">
@@ -136,9 +136,9 @@ final class CF7Defer_Update_Notice
             </ul>
             <p>
                 <a href="<?php echo esc_url(self::release_url($version)); ?>" target="_blank" rel="noopener"><?php esc_html_e('See what’s new', 'defer-for-contact-form-7'); ?></a>
-                <?php if ($upgrade_url) : ?>
+                <?php if ($pro_url) : ?>
                     <span class="cf7defer-update-notice__sep" aria-hidden="true">·</span>
-                    <a class="cf7defer-update-notice__pro" href="<?php echo esc_url($upgrade_url); ?>"><?php esc_html_e('About the Pro version', 'defer-for-contact-form-7'); ?></a>
+                    <a class="cf7defer-update-notice__pro" href="<?php echo esc_url($pro_url); ?>"><?php esc_html_e('About the Pro version', 'defer-for-contact-form-7'); ?></a>
                 <?php endif; ?>
             </p>
         </div>
@@ -167,6 +167,11 @@ final class CF7Defer_Update_Notice
 function cf7defer_release_notes()
 {
     return apply_filters('cf7defer_release_notes', array(
+        '1.4.0' => array(
+            __('A refreshed settings page with clearer cards, status messages and accessible controls.', 'defer-for-contact-form-7'),
+            __('Confirmation dialogs protect captcha migration and statistics reset.', 'defer-for-contact-form-7'),
+            __('Protection status shows saved settings and recorded verification issues without running checks on page load.', 'defer-for-contact-form-7'),
+        ),
         '1.3.0' => array(
             __('The settings page now tells you when another captcha — Contact Form 7’s built-in reCAPTCHA or Turnstile, or the “Captcha by Yandex” plugin — loads its script on every page of the site.', 'defer-for-contact-form-7'),
             __('Leftover [yandex_captcha] tags no longer show up as text in forms after “Captcha by Yandex” is deactivated.', 'defer-for-contact-form-7'),

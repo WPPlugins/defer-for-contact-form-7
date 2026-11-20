@@ -1,20 +1,8 @@
-/* Defer for Contact Form 7 — "Thanks for updating" notice (Plugins screen and the plugin's page). */
-
-.cf7defer-update-notice .cf7defer-update-notice__title {
-	font-size: 14px;
-}
-
-.cf7defer-update-notice .cf7defer-update-notice__list {
-	list-style: disc;
-	margin: 0 0 4px 1.5em;
-	max-width: 60em;
-}
-
-.cf7defer-update-notice .cf7defer-update-notice__sep {
-	margin: 0 6px;
-	color: #8c8f94;
-}
-
-.cf7defer-update-notice .cf7defer-update-notice__pro {
-	color: #646970;
-}
+/* Scoped to our notice on Plugins and the plugin's own screen. */
+.cf7defer-update-notice { padding:16px 44px 16px 20px; border:1px solid #d9d1c9; border-left:4px solid #c4233a; border-radius:8px; background:#f8f5f2; color:#1c1c1c; box-shadow:0 1px 2px rgba(28,28,28,.04); }
+.cf7defer-update-notice .cf7defer-update-notice__title { margin:0 0 8px; font-size:14px; }
+.cf7defer-update-notice .cf7defer-update-notice__list { list-style:disc; margin:0 0 10px 1.5em; }
+.cf7defer-update-notice a { color:#c4233a; }
+.cf7defer-update-notice a:focus-visible { outline:2px solid #c4233a; outline-offset:3px; }
+.cf7defer-update-notice .cf7defer-update-notice__sep { margin:0 6px; color:#6b6560; }
+.cf7defer-update-notice .cf7defer-update-notice__pro { color:#6b6560; }

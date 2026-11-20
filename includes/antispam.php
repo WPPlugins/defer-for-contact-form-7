@@ -128,7 +128,7 @@ function cf7defer_antispam_verify($is_spam, $submission)
     $o = cf7defer_get_options();
 
     // phpcs:ignore WordPress.Security.NonceVerification.Missing -- CF7 проверяет свой nonce/REST сам; здесь только чтение спам-признаков.
-    $honeypot = isset($_POST[CF7DEFER_HP_FIELD]) ? sanitize_text_field(wp_unslash($_POST[CF7DEFER_HP_FIELD])) : '';
+    $honeypot = isset($_POST[CF7DEFER_HP_FIELD]) && is_string($_POST[CF7DEFER_HP_FIELD]) ? sanitize_text_field(wp_unslash($_POST[CF7DEFER_HP_FIELD])) : '';
     if (!empty($o['honeypot_enabled']) && '' !== $honeypot) {
         cf7defer_spam_record('honeypot', $submission, '(' . mb_substr($honeypot, 0, 100) . ')');
         return true;
@@ -136,9 +136,9 @@ function cf7defer_antispam_verify($is_spam, $submission)
 
     if (!empty($o['timetrap_enabled'])) {
         // phpcs:ignore WordPress.Security.NonceVerification.Missing -- см. выше.
-        $elapsed = isset($_POST[CF7DEFER_TT_FIELD]) ? sanitize_text_field(wp_unslash($_POST[CF7DEFER_TT_FIELD])) : '';
+        $elapsed = isset($_POST[CF7DEFER_TT_FIELD]) && is_string($_POST[CF7DEFER_TT_FIELD]) ? sanitize_text_field(wp_unslash($_POST[CF7DEFER_TT_FIELD])) : '';
 
-        if ('' === $elapsed || !is_numeric($elapsed)) {
+        if ('' === $elapsed || !is_numeric($elapsed) || !is_finite((float) $elapsed)) {
             cf7defer_spam_record('timetrap_nojs', $submission);
             return true;
         }

@@ -34,6 +34,11 @@ function cf7defer_admin_menu()
 function cf7defer_admin_assets()
 {
     wp_enqueue_style('cf7defer-admin', CF7DEFER_URL . 'assets/css/admin.css', array(), CF7DEFER_VERSION);
+    wp_enqueue_script('cf7defer-admin', CF7DEFER_URL . 'assets/js/admin.js', array(), CF7DEFER_VERSION, true);
+    wp_localize_script('cf7defer-admin', 'cf7deferAdmin', array(
+        'cancel' => __('Cancel', 'defer-for-contact-form-7'),
+        'confirm' => __('Continue', 'defer-for-contact-form-7'),
+    ));
     do_action('cf7defer_admin_assets');
 }
 
@@ -53,7 +58,7 @@ function cf7defer_register_settings()
  */
 function cf7defer_sanitize($input)
 {
-    $input = is_array($input) ? $input : array();
+    $input = is_array($input) ? array_filter($input, 'is_scalar') : array();
 
     $min_seconds = isset($input['timetrap_min_seconds']) ? absint($input['timetrap_min_seconds']) : 3;
 
@@ -74,10 +79,32 @@ function cf7defer_upgrade_link()
     $cta         = __('Available in the Pro version', 'defer-for-contact-form-7');
 
     if ($upgrade_url) {
-        echo '<a href="' . esc_url($upgrade_url) . '"><strong>' . esc_html($cta) . '</strong></a>.';
+        echo '<a class="button" href="' . esc_url($upgrade_url) . '">' . esc_html($cta) . '</a>';
     } else {
         echo '<strong>' . esc_html($cta) . '.</strong>';
     }
+}
+
+/** A setting card: explanation above, controls aligned at the bottom. */
+function cf7defer_toggle_card($key, $title, $description, $o)
+{
+    ?>
+    <article class="cf7defer-card cf7defer-setting">
+        <h3><?php echo esc_html($title); ?></h3>
+        <p class="description"><?php echo esc_html($description); ?></p>
+        <label class="cf7defer-toggle">
+            <input type="checkbox" name="<?php echo esc_attr(CF7DEFER_OPTION); ?>[<?php echo esc_attr($key); ?>]" value="1" <?php checked($o[$key], 1); ?> />
+            <span><?php esc_html_e('Enabled', 'defer-for-contact-form-7'); ?><span class="screen-reader-text"> — <?php echo esc_html($title); ?></span></span>
+        </label>
+        <?php if ('timetrap_enabled' === $key) : ?>
+            <div class="cf7defer-field">
+                <label for="cf7defer_timetrap_min"><?php esc_html_e('Minimum time on page before sending, seconds:', 'defer-for-contact-form-7'); ?></label>
+                <input type="number" id="cf7defer_timetrap_min" class="small-text" min="1" max="60" step="1" name="<?php echo esc_attr(CF7DEFER_OPTION); ?>[timetrap_min_seconds]" value="<?php echo esc_attr($o['timetrap_min_seconds']); ?>" />
+                <p class="description"><?php esc_html_e('Default 3. Works with page caching: the time is measured in the visitor’s browser.', 'defer-for-contact-form-7'); ?></p>
+            </div>
+        <?php endif; ?>
+    </article>
+    <?php
 }
 
 function cf7defer_render_page()
@@ -85,75 +112,44 @@ function cf7defer_render_page()
     if (!current_user_can('manage_options')) {
         return;
     }
-
-    // get_option directly — the cf7defer_get_options cache may have warmed before saving.
-    $o   = wp_parse_args(get_option(CF7DEFER_OPTION, array()), cf7defer_defaults());
-    $opt = CF7DEFER_OPTION;
+    $o = wp_parse_args(get_option(CF7DEFER_OPTION, array()), cf7defer_defaults());
+    $sources = cf7defer_captcha_sources();
     ?>
     <div class="wrap cf7defer-wrap">
-        <h1><?php esc_html_e('CF7 Performance — Defer', 'defer-for-contact-form-7'); ?></h1>
-
+        <h1 class="cf7defer-heading">
+            <img src="<?php echo esc_url(CF7DEFER_URL . 'assets/images/icon.svg'); ?>" width="36" height="36" alt="" />
+            <?php esc_html_e('CF7 Performance — Defer', 'defer-for-contact-form-7'); ?>
+            <span class="cf7defer-chip"><?php echo has_action('cf7defer_render_pro_captcha') ? 'PRO' : 'FREE'; ?> · <?php echo esc_html(CF7DEFER_VERSION); ?></span>
+        </h1>
+        <p class="cf7defer-intro">
+            <?php esc_html_e('Faster forms. Less spam. Captcha only when it is needed.', 'defer-for-contact-form-7'); ?>
+            <a href="<?php echo esc_url(cf7defer_product_url()); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Plugin page / documentation', 'defer-for-contact-form-7'); ?></a>
+        </p>
+        <div class="cf7defer-results"><?php settings_errors(); ?></div>
         <?php cf7defer_review_render(); ?>
-
-        <?php cf7defer_render_migration(); ?>
-
+        <?php cf7defer_render_protection_status($o, $sources); ?>
+        <?php cf7defer_render_migration($sources); ?>
         <form method="post" action="options.php">
             <?php settings_fields('cf7defer_group'); ?>
-
-            <h2 class="title"><?php esc_html_e('Take CF7 off the critical rendering path', 'defer-for-contact-form-7'); ?></h2>
-            <table class="form-table" role="presentation">
-                <tr>
-                    <th scope="row"><?php esc_html_e('Move wp-hooks/wp-i18n to the footer', 'defer-for-contact-form-7'); ?></th>
-                    <td>
-                        <label>
-                            <input type="checkbox" name="<?php echo esc_attr($opt); ?>[defer_core]" value="1" <?php checked($o['defer_core'], 1); ?> />
-                            <?php esc_html_e('Removes the first-paint block caused by CF7’s dependency scripts. Safe on every page.', 'defer-for-contact-form-7'); ?>
-                        </label>
-                    </td>
-                </tr>
-                <tr>
-                    <th scope="row"><?php esc_html_e('Async-load CF7 CSS', 'defer-for-contact-form-7'); ?></th>
-                    <td>
-                        <label>
-                            <input type="checkbox" name="<?php echo esc_attr($opt); ?>[async_css]" value="1" <?php checked($o['async_css'], 1); ?> />
-                            <?php esc_html_e('Form styles load via media=print + onload. The form may flash unstyled for ~50 ms — no effect on logic.', 'defer-for-contact-form-7'); ?>
-                        </label>
-                    </td>
-                </tr>
-            </table>
-
-            <h2 class="title"><?php esc_html_e('Lightweight anti-spam', 'defer-for-contact-form-7'); ?></h2>
-            <p class="description cf7defer-narrow">
-                <?php esc_html_e('No external services and no extra requests. Both checks are off by default — turn them on if you don’t already use another anti-spam plugin for your forms.', 'defer-for-contact-form-7'); ?>
-            </p>
-            <table class="form-table" role="presentation">
-                <tr>
-                    <th scope="row"><?php esc_html_e('Honeypot field', 'defer-for-contact-form-7'); ?></th>
-                    <td>
-                        <label>
-                            <input type="checkbox" name="<?php echo esc_attr($opt); ?>[honeypot_enabled]" value="1" <?php checked($o['honeypot_enabled'], 1); ?> />
-                            <?php esc_html_e('Adds a field hidden from visitors to every form. Bots fill it in — such submissions are marked as spam.', 'defer-for-contact-form-7'); ?>
-                        </label>
-                    </td>
-                </tr>
-                <tr>
-                    <th scope="row"><?php esc_html_e('Time trap', 'defer-for-contact-form-7'); ?></th>
-                    <td>
-                        <label>
-                            <input type="checkbox" name="<?php echo esc_attr($opt); ?>[timetrap_enabled]" value="1" <?php checked($o['timetrap_enabled'], 1); ?> />
-                            <?php esc_html_e('Marks as spam submissions sent faster than a human could fill in the form, and submissions from clients without JavaScript.', 'defer-for-contact-form-7'); ?>
-                        </label>
-                        <p>
-                            <label for="cf7defer_timetrap_min">
-                                <?php esc_html_e('Minimum time on page before sending, seconds:', 'defer-for-contact-form-7'); ?>
-                            </label>
-                            <input type="number" id="cf7defer_timetrap_min" class="small-text" min="1" max="60" step="1" name="<?php echo esc_attr($opt); ?>[timetrap_min_seconds]" value="<?php echo esc_attr($o['timetrap_min_seconds']); ?>" />
-                        </p>
-                        <p class="description"><?php esc_html_e('Default 3. Works with page caching: the time is measured in the visitor’s browser.', 'defer-for-contact-form-7'); ?></p>
-                    </td>
-                </tr>
-            </table>
-
+            <section class="cf7defer-section" aria-labelledby="cf7defer-performance-title">
+                <h2 id="cf7defer-performance-title"><?php esc_html_e('Performance', 'defer-for-contact-form-7'); ?></h2>
+                <div class="cf7defer-grid2">
+                    <?php
+                    cf7defer_toggle_card('defer_core', __('Move wp-hooks/wp-i18n to the footer', 'defer-for-contact-form-7'), __('Removes the first-paint block caused by CF7’s dependency scripts. Safe on every page.', 'defer-for-contact-form-7'), $o);
+                    cf7defer_toggle_card('async_css', __('Async-load CF7 CSS', 'defer-for-contact-form-7'), __('Form styles load via media=print + onload. The form may flash unstyled for ~50 ms — no effect on logic.', 'defer-for-contact-form-7'), $o);
+                    ?>
+                </div>
+            </section>
+            <section class="cf7defer-section" aria-labelledby="cf7defer-antispam-title">
+                <h2 id="cf7defer-antispam-title"><?php esc_html_e('Lightweight anti-spam', 'defer-for-contact-form-7'); ?></h2>
+                <p class="description"><?php esc_html_e('No external services and no extra requests. Both checks are off by default — turn them on if you don’t already use another anti-spam plugin for your forms.', 'defer-for-contact-form-7'); ?></p>
+                <div class="cf7defer-grid2">
+                    <?php
+                    cf7defer_toggle_card('honeypot_enabled', __('Honeypot field', 'defer-for-contact-form-7'), __('Adds a field hidden from visitors to every form. Bots fill it in — such submissions are marked as spam.', 'defer-for-contact-form-7'), $o);
+                    cf7defer_toggle_card('timetrap_enabled', __('Time trap', 'defer-for-contact-form-7'), __('Marks as spam submissions sent faster than a human could fill in the form, and submissions from clients without JavaScript.', 'defer-for-contact-form-7'), $o);
+                    ?>
+                </div>
+            </section>
             <?php
             if (has_action('cf7defer_render_pro_captcha')) {
                 do_action('cf7defer_render_pro_captcha', $o);
@@ -161,10 +157,8 @@ function cf7defer_render_page()
                 cf7defer_render_captcha_upsell();
             }
             ?>
-
-            <?php submit_button(); ?>
+            <div class="cf7defer-save"><?php submit_button(__('Save changes', 'defer-for-contact-form-7'), 'primary', 'submit', false); ?></div>
         </form>
-
         <?php cf7defer_render_stats(); ?>
     </div>
     <?php
@@ -177,18 +171,18 @@ function cf7defer_render_page()
 function cf7defer_render_captcha_upsell()
 {
     ?>
-    <div class="cf7defer-pro-upsell">
+    <section class="cf7defer-card cf7defer-pro-upsell">
         <h2 class="title">
             <?php esc_html_e('Lazy Anti-Spam Captcha', 'defer-for-contact-form-7'); ?>
             <span class="cf7defer-pro-badge">PRO</span>
         </h2>
-        <div class="notice notice-info inline cf7defer-narrow">
+        <div class="cf7defer-upsell-description">
             <p>
                 <?php esc_html_e('Spam protection without a PageSpeed hit: choose Google reCAPTCHA v3, Yandex SmartCaptcha (invisible, works reliably from Russia) or Cloudflare Turnstile — the provider’s script loads only on the first interaction with a form, and the check is server-side.', 'defer-for-contact-form-7'); ?>
                 <?php cf7defer_upgrade_link(); ?>
             </p>
         </div>
-    </div>
+    </section>
     <?php
 }
 
@@ -197,9 +191,9 @@ function cf7defer_render_stats()
 {
     $stats = cf7defer_spam_stats();
     ?>
-    <hr />
-    <h2 class="title"><?php esc_html_e('Blocked spam', 'defer-for-contact-form-7'); ?></h2>
-    <p class="cf7defer-stats-total">
+    <section class="cf7defer-section cf7defer-statistics" aria-labelledby="cf7defer-stats-title">
+    <h2 id="cf7defer-stats-title"><?php esc_html_e('Blocked spam', 'defer-for-contact-form-7'); ?></h2>
+    <div class="cf7defer-card cf7defer-stats-summary"><span class="cf7defer-big"><?php echo esc_html(number_format_i18n($stats['total'])); ?></span><p class="cf7defer-stats-total">
         <?php
         if ($stats['total'] > 0) {
             printf(
@@ -212,7 +206,7 @@ function cf7defer_render_stats()
             esc_html_e('Nothing blocked yet. Submissions stopped by the honeypot, the time trap or the captcha are counted here.', 'defer-for-contact-form-7');
         }
         ?>
-    </p>
+    </p></div>
     <?php
     if (has_action('cf7defer_render_pro_stats')) {
         do_action('cf7defer_render_pro_stats', $stats);
@@ -224,4 +218,5 @@ function cf7defer_render_stats()
         </p>
         <?php
     }
+    echo '</section>';
 }

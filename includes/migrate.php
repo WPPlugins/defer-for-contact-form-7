@@ -117,9 +117,11 @@ function cf7defer_yandex_tag_fallback()
  * Блок над формой настроек. Pro подписывается на cf7defer_render_pro_migration и
  * выводит кнопки переноса; во free — только текст о найденных скриптах и ссылка.
  */
-function cf7defer_render_migration()
+function cf7defer_render_migration($sources = null)
 {
-    $sources = cf7defer_captcha_sources();
+    if (null === $sources) {
+        $sources = cf7defer_captcha_sources();
+    }
 
     if (has_action('cf7defer_render_pro_migration')) {
         do_action('cf7defer_render_pro_migration', $sources); // и сообщение о результате, когда источников уже нет

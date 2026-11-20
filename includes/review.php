@@ -58,7 +58,7 @@ function cf7defer_review_ajax()
 add_action('admin_init', 'cf7defer_review_nojs');
 function cf7defer_review_nojs()
 {
-    $action = isset($_GET['cf7defer_review']) ? sanitize_key(wp_unslash($_GET['cf7defer_review'])) : '';
+    $action = isset($_GET['cf7defer_review']) && is_string($_GET['cf7defer_review']) ? sanitize_key(wp_unslash($_GET['cf7defer_review'])) : '';
     if ('done' !== $action || !current_user_can('manage_options')) {
         return;
     }
@@ -105,10 +105,10 @@ function cf7defer_review_render()
             <div class="cf7defer-review__actions">
                 <a class="cf7defer-review__stars" data-review-action="rate" href="<?php echo esc_url(CF7DEFER_REVIEW_URL); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e('Leave a review', 'defer-for-contact-form-7'); ?>">★★★★★</a>
                 <a class="button button-primary" data-review-action="rate" href="<?php echo esc_url(CF7DEFER_REVIEW_URL); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Leave a review', 'defer-for-contact-form-7'); ?></a>
-                <a class="cf7defer-review__done" data-review-action="done" href="<?php echo esc_url($done_url); ?>"><?php esc_html_e('I already did', 'defer-for-contact-form-7'); ?></a>
+                <a class="button cf7defer-review__done" data-review-action="done" href="<?php echo esc_url($done_url); ?>"><?php esc_html_e('I already did', 'defer-for-contact-form-7'); ?></a>
             </div>
         </div>
-        <a class="cf7defer-review__close" data-review-action="done" href="<?php echo esc_url($done_url); ?>" aria-label="<?php esc_attr_e('Dismiss', 'defer-for-contact-form-7'); ?>"><span class="dashicons dashicons-no-alt" aria-hidden="true"></span></a>
+        <a class="button cf7defer-review__close" data-review-action="done" href="<?php echo esc_url($done_url); ?>" aria-label="<?php esc_attr_e('Dismiss', 'defer-for-contact-form-7'); ?>"><span class="dashicons dashicons-no-alt" aria-hidden="true"></span></a>
     </div>
     <?php
 }

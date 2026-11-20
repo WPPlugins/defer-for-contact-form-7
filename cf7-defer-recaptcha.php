@@ -2,9 +2,9 @@
 
 /**
  * Plugin Name:       Defer for Contact Form 7
- * Plugin URI:        https://rowan-web.ru/en/blog/defer-for-contact-form-7/
+ * Plugin URI:        https://rowan-web.ru/en/plugins/defer-for-contact-form-7/
  * Description:       Takes Contact Form 7 off the critical rendering path: moves its head scripts to the footer and loads the form CSS asynchronously. No PageSpeed hit.
- * Version:           1.3.0
+ * Version:           1.4.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Requires Plugins:  contact-form-7
@@ -100,11 +100,17 @@ if ( function_exists( 'cf7defer_fs' ) ) {
         do_action( 'cf7defer_fs_loaded' );
     }
     /* ── Плагин ──────────────────────────────────────────────────────────── */
-    define( 'CF7DEFER_VERSION', '1.3.0' );
+    define( 'CF7DEFER_VERSION', '1.4.0' );
     define( 'CF7DEFER_FILE', __FILE__ );
     define( 'CF7DEFER_DIR', plugin_dir_path( __FILE__ ) );
     define( 'CF7DEFER_URL', plugin_dir_url( __FILE__ ) );
     define( 'CF7DEFER_OPTION', 'cf7defer_options' );
+    /** Product information follows the administrator's locale; checkout stays separate. */
+    function cf7defer_product_url(  $pro = false  ) {
+        $url = ( 0 === strpos( get_user_locale(), 'ru' ) ? 'https://rowan-web.ru/plugins/defer-for-contact-form-7/' : 'https://rowan-web.ru/en/plugins/defer-for-contact-form-7/' );
+        return ( $pro ? $url . '#pro' : $url );
+    }
+
     // Upgrade-ссылка для тизера reCAPTCHA (free-версия / непокупатели).
     add_filter( 'cf7defer_upgrade_url', function ( $url ) {
         if ( function_exists( 'cf7defer_fs' ) && cf7defer_fs()->has_paid_plan() ) {
@@ -124,6 +130,9 @@ if ( function_exists( 'cf7defer_fs' ) ) {
         delete_option( 'cf7defer_spam_log_db_version' );
         delete_option( 'cf7defer_review' );
         delete_option( 'cf7defer_update_notice' );
+        delete_option( 'cf7defer_cf7_validation' );
+        delete_option( 'cf7defer_protection_health' );
+        wp_clear_scheduled_hook( 'cf7defer_revalidate_forms' );
         delete_metadata(
             'user',
             0,
@@ -154,15 +163,11 @@ if ( function_exists( 'cf7defer_fs' ) ) {
     }
 
     /**
-     * Опции с подмешанными дефолтами. Кэшируем на запрос.
+     * Опции с подмешанными дефолтами. WordPress caches get_option(); a second
+     * static cache would keep old keys after settings/migration in this request.
      */
     function cf7defer_get_options() {
-        static $cache = null;
-        if ( null !== $cache ) {
-            return $cache;
-        }
-        $cache = wp_parse_args( get_option( CF7DEFER_OPTION, array() ), cf7defer_defaults() );
-        return $cache;
+        return wp_parse_args( get_option( CF7DEFER_OPTION, array() ), cf7defer_defaults() );
     }
 
     /**
@@ -200,6 +205,8 @@ if ( function_exists( 'cf7defer_fs' ) ) {
         require_once CF7DEFER_DIR . 'includes/stats.php';
         require_once CF7DEFER_DIR . 'includes/antispam.php';
         require_once CF7DEFER_DIR . 'includes/migrate.php';
+        require_once CF7DEFER_DIR . 'includes/protection.php';
+        require_once CF7DEFER_DIR . 'includes/cf7-compat.php';
         if ( is_admin() ) {
             require_once CF7DEFER_DIR . 'includes/settings.php';
             require_once CF7DEFER_DIR . 'includes/review.php';

@@ -2,32 +2,34 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Defer for Contact Form 7 1.3.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/defer-for-contact-form-7\n"
+"Project-Id-Version: Defer for Contact Form 7 1.4.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/defer-for-contact-"
+"form-7\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-04T10:25:45+03:00\n"
+"POT-Creation-Date: 2026-11-19 05:31+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: defer-for-contact-form-7\n"
 
 #. Plugin Name of the plugin
-#: cf7-defer-recaptcha.php
-#: includes/review.php:95
+#: cf7-defer-recaptcha.php includes/review.php:95
 msgid "Defer for Contact Form 7"
 msgstr ""
 
 #. Plugin URI of the plugin
 #: cf7-defer-recaptcha.php
-msgid "https://rowan-web.ru/en/blog/defer-for-contact-form-7/"
+msgid "https://rowan-web.ru/en/plugins/defer-for-contact-form-7/"
 msgstr ""
 
 #. Description of the plugin
 #: cf7-defer-recaptcha.php
-msgid "Takes Contact Form 7 off the critical rendering path: moves its head scripts to the footer and loads the form CSS asynchronously. No PageSpeed hit."
+msgid ""
+"Takes Contact Form 7 off the critical rendering path: moves its head scripts "
+"to the footer and loads the form CSS asynchronously. No PageSpeed hit."
 msgstr ""
 
 #. Author of the plugin
@@ -40,161 +42,168 @@ msgstr ""
 msgid "https://rowan-web.ru/en/"
 msgstr ""
 
-#: cf7-defer-recaptcha.php:250
-msgid "”Defer for Contact Form 7” requires the Contact Form 7 plugin to be active. It is currently inactive, so this plugin does nothing."
+#: cf7-defer-recaptcha.php:260
+msgid ""
+"”Defer for Contact Form 7” requires the Contact Form 7 plugin to be active. "
+"It is currently inactive, so this plugin does nothing."
 msgstr ""
 
 #: includes/antispam.php:34
 msgid "Leave this field empty"
 msgstr ""
 
-#: includes/captcha__premium_only.php:94
+#: includes/captcha__premium_only.php:97
 msgid "Google reCAPTCHA v3 (score-based)"
 msgstr ""
 
-#: includes/captcha__premium_only.php:102
+#: includes/captcha__premium_only.php:105
 msgid "Yandex SmartCaptcha (invisible)"
 msgstr ""
 
-#: includes/captcha__premium_only.php:110
+#: includes/captcha__premium_only.php:113
 msgid "Cloudflare Turnstile (invisible)"
 msgstr ""
 
-#: includes/captcha__premium_only.php:459
-#: includes/settings.php:182
+#: includes/captcha__premium_only.php:489
+msgid "Defined in wp-config.php"
+msgstr ""
+
+#: includes/captcha__premium_only.php:492
+msgid ""
+"Stored in the database as plain text. For production, defining it as a "
+"constant in wp-config.php is safer."
+msgstr ""
+
+#: includes/captcha__premium_only.php:508 includes/protection.php:145
+#: includes/settings.php:176
 msgid "Lazy Anti-Spam Captcha"
 msgstr ""
 
-#: includes/captcha__premium_only.php:462
-msgid "The provider’s script loads only on the first interaction with a form, and the check is server-side. Pick one provider — they are not run at the same time."
-msgstr ""
-
-#: includes/captcha__premium_only.php:466
-msgid "Enable captcha protection"
-msgstr ""
-
-#: includes/captcha__premium_only.php:470
-msgid "Activates protection with the provider selected below (its keys are required)."
-msgstr ""
-
-#: includes/captcha__premium_only.php:475
-msgid "Provider"
-msgstr ""
-
-#: includes/captcha__premium_only.php:487
-msgid "Google reCAPTCHA v3"
-msgstr ""
-
-#: includes/captcha__premium_only.php:489
-msgid "Create v3 keys at"
-msgstr ""
-
-#: includes/captcha__premium_only.php:491
-msgid "Do NOT fill in reCAPTCHA on CF7’s own “Integration” tab."
-msgstr ""
-
-#: includes/captcha__premium_only.php:495
-#: includes/captcha__premium_only.php:588
-msgid "Site Key (public)"
-msgstr ""
-
-#: includes/captcha__premium_only.php:498
-msgid "Defined in wp-config.php (CF7DEFER_RECAPTCHA_SITE_KEY)"
-msgstr ""
-
-#: includes/captcha__premium_only.php:505
-#: includes/captcha__premium_only.php:598
-msgid "Secret Key"
-msgstr ""
-
-#: includes/captcha__premium_only.php:508
-msgid "Defined in wp-config.php (CF7DEFER_RECAPTCHA_SECRET_KEY)"
+#: includes/captcha__premium_only.php:509
+msgid ""
+"The provider’s script loads only on the first interaction with a form, and "
+"the check is server-side. Pick one provider — they are not run at the same "
+"time."
 msgstr ""
 
 #: includes/captcha__premium_only.php:511
-#: includes/captcha__premium_only.php:569
-#: includes/captcha__premium_only.php:604
-msgid "Stored in the database as plain text. For production, defining it as a constant in wp-config.php is safer."
+msgid ""
+"Activates protection with the provider selected below (its keys are "
+"required)."
 msgstr ""
 
+#: includes/captcha__premium_only.php:511
+msgid "Enable captcha protection"
+msgstr ""
+
+#: includes/captcha__premium_only.php:513
 #: includes/captcha__premium_only.php:516
-msgid "Score threshold"
+msgid "Provider"
 msgstr ""
 
-#: includes/captcha__premium_only.php:519
-msgid "Submissions scoring below the threshold are flagged as spam. Default 0.5 (1.0 = almost certainly human, 0.0 = bot)."
+#: includes/captcha__premium_only.php:514
+msgid "One provider protects all Contact Form 7 forms."
 msgstr ""
 
-#: includes/captcha__premium_only.php:523
-msgid "Action name"
+#: includes/captcha__premium_only.php:526 includes/protection.php:10
+msgid "Google reCAPTCHA v3"
 msgstr ""
 
-#: includes/captcha__premium_only.php:526
-msgid "Shown in the Google admin console as “Action”. Default: cf7."
+#: includes/captcha__premium_only.php:527
+msgid "Create v3 keys at"
+msgstr ""
+
+#: includes/captcha__premium_only.php:528
+msgid "Do NOT fill in reCAPTCHA on CF7’s own “Integration” tab."
 msgstr ""
 
 #: includes/captcha__premium_only.php:530
-msgid "Hide the reCAPTCHA badge"
+#: includes/captcha__premium_only.php:562
+msgid "Site Key (public)"
+msgstr ""
+
+#: includes/captcha__premium_only.php:531
+#: includes/captcha__premium_only.php:563
+msgid "Secret Key"
+msgstr ""
+
+#: includes/captcha__premium_only.php:533
+msgid "Score threshold"
 msgstr ""
 
 #: includes/captcha__premium_only.php:534
-msgid "Hides the floating badge and adds a text disclaimer below the form (required by Google ToS when the badge is hidden)."
+msgid ""
+"Submissions scoring below the threshold are flagged as spam. Default 0.5 "
+"(1.0 = almost certainly human, 0.0 = bot)."
 msgstr ""
 
-#: includes/captcha__premium_only.php:542
-msgid "Yandex SmartCaptcha"
+#: includes/captcha__premium_only.php:538
+msgid "Action name"
+msgstr ""
+
+#: includes/captcha__premium_only.php:539
+msgid "Shown in the Google admin console as “Action”. Default: cf7."
+msgstr ""
+
+#: includes/captcha__premium_only.php:543
+msgid "Hide the reCAPTCHA badge"
 msgstr ""
 
 #: includes/captcha__premium_only.php:544
+msgid ""
+"Hides the floating badge and adds a text disclaimer below the form (required "
+"by Google ToS when the badge is hidden)."
+msgstr ""
+
+#: includes/captcha__premium_only.php:547 includes/protection.php:11
+msgid "Yandex SmartCaptcha"
+msgstr ""
+
+#: includes/captcha__premium_only.php:548
 msgid "Create a key at"
 msgstr ""
 
-#: includes/captcha__premium_only.php:546
-msgid "(SmartCaptcha service) and add this site’s domain to the allowed list there. Invisible mode is automatic — no extra widget is shown unless the visitor looks suspicious."
-msgstr ""
-
 #: includes/captcha__premium_only.php:549
-msgid "SmartCaptcha loads its own Yandex Metrika script and shows its own “data processing policy” link — this happens automatically and isn’t configurable here. Make sure your site’s privacy policy mentions this."
+msgid ""
+"(SmartCaptcha service) and add this site’s domain to the allowed list there. "
+"Invisible mode is automatic — no extra widget is shown unless the visitor "
+"looks suspicious."
 msgstr ""
 
-#: includes/captcha__premium_only.php:553
+#: includes/captcha__premium_only.php:550
+msgid ""
+"SmartCaptcha loads its own Yandex Metrika script and shows its own “data "
+"processing policy” link — this happens automatically and isn’t configurable "
+"here. Make sure your site’s privacy policy mentions this."
+msgstr ""
+
+#: includes/captcha__premium_only.php:552
 msgid "Client key (public)"
 msgstr ""
 
-#: includes/captcha__premium_only.php:556
-msgid "Defined in wp-config.php (CF7DEFER_YANDEX_SITE_KEY)"
-msgstr ""
-
-#: includes/captcha__premium_only.php:563
+#: includes/captcha__premium_only.php:553
 msgid "Server key"
 msgstr ""
 
-#: includes/captcha__premium_only.php:566
-msgid "Defined in wp-config.php (CF7DEFER_YANDEX_SECRET_KEY)"
-msgstr ""
-
-#: includes/captcha__premium_only.php:577
+#: includes/captcha__premium_only.php:557 includes/protection.php:12
 msgid "Cloudflare Turnstile"
 msgstr ""
 
-#: includes/captcha__premium_only.php:579
+#: includes/captcha__premium_only.php:558
 msgid "Create a widget at"
 msgstr ""
 
-#: includes/captcha__premium_only.php:581
-msgid "(Turnstile → Add widget), add this site’s domain and choose the “Invisible” or “Managed” mode. The site does not have to be on Cloudflare. A checkbox appears under the form only if the visitor needs to confirm they are human."
+#: includes/captcha__premium_only.php:559
+msgid ""
+"(Turnstile → Add widget), add this site’s domain and choose the “Invisible” "
+"or “Managed” mode. The site does not have to be on Cloudflare. A checkbox "
+"appears under the form only if the visitor needs to confirm they are human."
 msgstr ""
 
-#: includes/captcha__premium_only.php:584
-msgid "Do NOT fill in Turnstile on CF7’s own “Integration” tab — CF7 would load the Turnstile script on every page."
-msgstr ""
-
-#: includes/captcha__premium_only.php:591
-msgid "Defined in wp-config.php (CF7DEFER_TURNSTILE_SITE_KEY)"
-msgstr ""
-
-#: includes/captcha__premium_only.php:601
-msgid "Defined in wp-config.php (CF7DEFER_TURNSTILE_SECRET_KEY)"
+#: includes/captcha__premium_only.php:560
+msgid ""
+"Do NOT fill in Turnstile on CF7’s own “Integration” tab — CF7 would load the "
+"Turnstile script on every page."
 msgstr ""
 
 #. translators: 1: plugin name, 2: version number
@@ -212,11 +221,32 @@ msgid "About the Pro version"
 msgstr ""
 
 #: includes/class-cf7defer-update-notice.php:171
-msgid "The settings page now tells you when another captcha — Contact Form 7’s built-in reCAPTCHA or Turnstile, or the “Captcha by Yandex” plugin — loads its script on every page of the site."
+msgid ""
+"A refreshed settings page with clearer cards, status messages and accessible "
+"controls."
 msgstr ""
 
 #: includes/class-cf7defer-update-notice.php:172
-msgid "Leftover [yandex_captcha] tags no longer show up as text in forms after “Captcha by Yandex” is deactivated."
+msgid "Confirmation dialogs protect captcha migration and statistics reset."
+msgstr ""
+
+#: includes/class-cf7defer-update-notice.php:173
+msgid ""
+"Protection status shows saved settings and recorded verification issues "
+"without running checks on page load."
+msgstr ""
+
+#: includes/class-cf7defer-update-notice.php:176
+msgid ""
+"The settings page now tells you when another captcha — Contact Form 7’s "
+"built-in reCAPTCHA or Turnstile, or the “Captcha by Yandex” plugin — loads "
+"its script on every page of the site."
+msgstr ""
+
+#: includes/class-cf7defer-update-notice.php:177
+msgid ""
+"Leftover [yandex_captcha] tags no longer show up as text in forms after "
+"“Captcha by Yandex” is deactivated."
 msgstr ""
 
 #: includes/migrate.php:37
@@ -232,100 +262,299 @@ msgid "The “Captcha by Yandex for Contact Form 7” plugin"
 msgstr ""
 
 #. translators: %s: name of the captcha integration or plugin
-#: includes/migrate.php:142
+#: includes/migrate.php:144
 #, php-format
-msgid "%s is active. It loads its captcha script on every page of the site, including pages without forms."
+msgid ""
+"%s is active. It loads its captcha script on every page of the site, "
+"including pages without forms."
 msgstr ""
 
-#: includes/migrate.php:149
-msgid "The Pro version moves its keys over in one click and loads the captcha only when a visitor starts filling in a form."
+#: includes/migrate.php:151
+msgid ""
+"The Pro version moves its keys over in one click and loads the captcha only "
+"when a visitor starts filling in a form."
 msgstr ""
 
 #: includes/migrate__premium_only.php:31
-msgid "Cloudflare Turnstile — a third captcha provider, loaded only when a visitor starts filling in a form."
+msgid ""
+"Refreshed settings with protection status, recorded verification issues and "
+"confirmation dialogs."
 msgstr ""
 
 #: includes/migrate__premium_only.php:32
-msgid "One-click switch from Contact Form 7’s built-in reCAPTCHA or Turnstile and from the “Captcha by Yandex” plugin."
+msgid ""
+"Contact Form 7 recognizes configured captcha protection when checking "
+"autoresponder mail settings."
 msgstr ""
 
 #: includes/migrate__premium_only.php:33
-msgid "The form now waits while a visitor solves a visible captcha challenge instead of giving up after 10 seconds."
+msgid "Themes can show a loading state while a form waits for a captcha token."
 msgstr ""
 
-#: includes/migrate__premium_only.php:124
+#: includes/migrate__premium_only.php:36
+msgid ""
+"Cloudflare Turnstile — a third captcha provider, loaded only when a visitor "
+"starts filling in a form."
+msgstr ""
+
+#: includes/migrate__premium_only.php:37
+msgid ""
+"One-click switch from Contact Form 7’s built-in reCAPTCHA or Turnstile and "
+"from the “Captcha by Yandex” plugin."
+msgstr ""
+
+#: includes/migrate__premium_only.php:38
+msgid ""
+"The form now waits while a visitor solves a visible captcha challenge "
+"instead of giving up after 10 seconds."
+msgstr ""
+
+#: includes/migrate__premium_only.php:129
 #: includes/spam-log__premium_only.php:147
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: includes/migrate__premium_only.php:220
+#: includes/migrate__premium_only.php:225
 msgid "Keys moved — the lazy captcha is on."
 msgstr ""
 
-#: includes/migrate__premium_only.php:221
+#: includes/migrate__premium_only.php:226
 msgid "The [yandex_captcha] tags have been removed from the forms."
 msgstr ""
 
-#: includes/migrate__premium_only.php:222
-msgid "Nothing was changed: the source is no longer found or its keys are not set."
+#: includes/migrate__premium_only.php:227
+msgid ""
+"Nothing was changed: the source is no longer found or its keys are not set."
 msgstr ""
 
-#: includes/migrate__premium_only.php:245
+#: includes/migrate__premium_only.php:250
 msgid "Another captcha found"
 msgstr ""
 
-#: includes/migrate__premium_only.php:257
-msgid "It loads its captcha script on every page of the site, including pages without forms."
-msgstr ""
-
 #: includes/migrate__premium_only.php:262
-msgid "Its keys are already in use here. Deactivate the plugin — while both run, every form is checked twice."
+msgid ""
+"It loads its captcha script on every page of the site, including pages "
+"without forms."
 msgstr ""
 
-#: includes/migrate__premium_only.php:266
+#: includes/migrate__premium_only.php:267
+msgid ""
+"Its keys are already in use here. Deactivate the plugin — while both run, "
+"every form is checked twice."
+msgstr ""
+
+#: includes/migrate__premium_only.php:271
+msgid ""
+"Check that captcha protection is enabled here before deactivating the other "
+"plugin."
+msgstr ""
+
+#: includes/migrate__premium_only.php:271
 msgid "Deactivate “Captcha by Yandex”"
 msgstr ""
 
-#: includes/migrate__premium_only.php:268
+#: includes/migrate__premium_only.php:271
+msgid "Deactivate “Captcha by Yandex”?"
+msgstr ""
+
+#: includes/migrate__premium_only.php:273
 msgid "Go to Plugins"
 msgstr ""
 
-#: includes/migrate__premium_only.php:272
-msgid "Its keys are set in wp-config.php, so they are not copied to the database. Add these lines to wp-config.php, then turn on the captcha below and choose the provider:"
+#: includes/migrate__premium_only.php:277
+msgid ""
+"Its keys are set in wp-config.php, so they are not copied to the database. "
+"Add these lines to wp-config.php, then turn on the captcha below and choose "
+"the provider:"
 msgstr ""
 
 #. translators: %s: captcha provider name
-#: includes/migrate__premium_only.php:279
-#, php-format
-msgid "Move its keys to this plugin: the provider switches to %s and the captcha loads only when a visitor starts filling in a form."
-msgstr ""
-
 #: includes/migrate__premium_only.php:284
-msgid "The keys on Contact Form 7’s “Integration” tab are cleared at the same time."
+#, php-format
+msgid ""
+"Move its keys to this plugin: the provider switches to %s and the captcha "
+"loads only when a visitor starts filling in a form."
 msgstr ""
 
-#: includes/migrate__premium_only.php:287
-msgid "The captcha settings currently used by this plugin will be replaced."
-msgstr ""
-
-#: includes/migrate__premium_only.php:290
-msgid "Move keys"
+#: includes/migrate__premium_only.php:289
+msgid ""
+"The keys on Contact Form 7’s “Integration” tab are cleared at the same time."
 msgstr ""
 
 #: includes/migrate__premium_only.php:292
+msgid "The captcha settings currently used by this plugin will be replaced."
+msgstr ""
+
+#: includes/migrate__premium_only.php:295
+msgid "Move captcha keys?"
+msgstr ""
+
+#: includes/migrate__premium_only.php:295
+msgid "Move keys"
+msgstr ""
+
+#: includes/migrate__premium_only.php:295
+msgid ""
+"This replaces the selected provider and its keys here. Contact Form 7’s "
+"built-in integration is cleared if it is the source."
+msgstr ""
+
+#: includes/migrate__premium_only.php:297
 msgid "After that, deactivate “Captcha by Yandex” — a button will appear here."
 msgstr ""
 
-#. translators: %d: number of forms
-#: includes/migrate__premium_only.php:301
+#: includes/migrate__premium_only.php:307
 #, php-format
-msgid "%d form still contains the [yandex_captcha] tag. It is hidden on the site, but you can remove it from the form."
-msgid_plural "%d forms still contain the [yandex_captcha] tag. It is hidden on the site, but you can remove it from the forms."
+msgid ""
+"%d form still contains the [yandex_captcha] tag. It is hidden on the site, "
+"but you can remove it from the form."
+msgid_plural ""
+"%d forms still contain the [yandex_captcha] tag. It is hidden on the site, "
+"but you can remove it from the forms."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/migrate__premium_only.php:311
+#: includes/migrate__premium_only.php:316
+msgid "Remove old captcha tags?"
+msgstr ""
+
+#: includes/migrate__premium_only.php:316
 msgid "Remove the tags"
+msgstr ""
+
+#: includes/migrate__premium_only.php:316
+msgid "The old form templates are backed up before the tags are removed."
+msgstr ""
+
+#: includes/protection.php:120
+msgid "Plugin checks off"
+msgstr ""
+
+#: includes/protection.php:123
+msgid "Local checks enabled"
+msgstr ""
+
+#: includes/protection.php:127
+msgid "Captcha configured"
+msgstr ""
+
+#: includes/protection.php:127
+msgid "Captcha setup incomplete"
+msgstr ""
+
+#: includes/protection.php:131
+msgid "Needs attention"
+msgstr ""
+
+#: includes/protection.php:136
+msgid "Protection status"
+msgstr ""
+
+#: includes/protection.php:139
+msgid "Based on saved settings and recorded server responses."
+msgstr ""
+
+#: includes/protection.php:141 includes/settings.php:148
+msgid "Honeypot field"
+msgstr ""
+
+#: includes/protection.php:142 includes/protection.php:144
+#: includes/protection.php:151
+msgid "Off"
+msgstr ""
+
+#: includes/protection.php:142 includes/protection.php:144
+#: includes/protection.php:151
+msgid "On"
+msgstr ""
+
+#: includes/protection.php:143 includes/settings.php:149
+msgid "Time trap"
+msgstr ""
+
+#: includes/protection.php:148
+msgid "Not active in this installation."
+msgstr ""
+
+#: includes/protection.php:153
+msgid "Both keys are present; their validity has not been tested here."
+msgstr ""
+
+#: includes/protection.php:155
+msgid "Public and secret keys are missing."
+msgstr ""
+
+#: includes/protection.php:157
+msgid "Public key is missing."
+msgstr ""
+
+#: includes/protection.php:159
+msgid "Secret key is missing."
+msgstr ""
+
+#: includes/protection.php:166
+msgid "Other captcha integrations are active"
+msgstr ""
+
+#: includes/protection.php:168
+msgid ""
+"These integrations load a captcha script site-wide. Review the migration "
+"notice to avoid duplicate loading or checks."
+msgstr ""
+
+#: includes/protection.php:172
+msgid "Last recorded issue for selected provider"
+msgstr ""
+
+#: includes/protection.php:172
+msgid "Last recorded verification issue"
+msgstr ""
+
+#: includes/protection.php:174
+msgid ""
+"No server verification issues recorded yet. This does not confirm that "
+"captcha has been tested."
+msgstr ""
+
+#: includes/protection.php:180
+msgid "Network request failed"
+msgstr ""
+
+#: includes/protection.php:180
+msgid "Unreadable provider response"
+msgstr ""
+
+#: includes/protection.php:182
+msgid ""
+"The captcha check was skipped for that submission; other spam checks still "
+"applied."
+msgstr ""
+
+#. translators: %s: date and time of a later recognized provider response
+#: includes/protection.php:186
+#, php-format
+msgid ""
+"The provider responded again on %s. This does not confirm that the token "
+"passed."
+msgstr ""
+
+#: includes/protection.php:189
+msgid ""
+"No later recognized response recorded for this provider. This is historical "
+"information, not a live availability test."
+msgstr ""
+
+#: includes/protection.php:192
+msgid ""
+"This record does not describe the currently active captcha configuration."
+msgstr ""
+
+#: includes/protection.php:196
+msgid ""
+"When lazy captcha is enabled and configured, missing tokens are blocked. "
+"Network errors or unreadable server responses skip the captcha check; other "
+"spam checks still apply. This page makes no verification requests and does "
+"not report browser script errors."
 msgstr ""
 
 #. translators: %d: number of days the plugin has been active.
@@ -337,11 +566,12 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/review.php:104
-msgid "If it’s useful, a short review on WordPress.org helps other site owners find it. It takes a minute."
+msgid ""
+"If it’s useful, a short review on WordPress.org helps other site owners find "
+"it. It takes a minute."
 msgstr ""
 
-#: includes/review.php:106
-#: includes/review.php:107
+#: includes/review.php:106 includes/review.php:107
 msgid "Leave a review"
 msgstr ""
 
@@ -357,131 +587,193 @@ msgstr ""
 msgid "Defer"
 msgstr ""
 
-#: includes/settings.php:21
+#: includes/settings.php:21 includes/settings.php:135
 msgid "Performance"
 msgstr ""
 
-#: includes/settings.php:74
+#: includes/settings.php:39
+msgid "Cancel"
+msgstr ""
+
+#: includes/settings.php:40
+msgid "Continue"
+msgstr ""
+
+#: includes/settings.php:79
 msgid "Available in the Pro version"
 msgstr ""
 
-#: includes/settings.php:94
-msgid "CF7 Performance — Defer"
+#: includes/settings.php:97
+msgid "Enabled"
 msgstr ""
 
-#: includes/settings.php:103
-msgid "Take CF7 off the critical rendering path"
-msgstr ""
-
-#: includes/settings.php:106
-msgid "Move wp-hooks/wp-i18n to the footer"
-msgstr ""
-
-#: includes/settings.php:110
-msgid "Removes the first-paint block caused by CF7’s dependency scripts. Safe on every page."
-msgstr ""
-
-#: includes/settings.php:115
-msgid "Async-load CF7 CSS"
-msgstr ""
-
-#: includes/settings.php:119
-msgid "Form styles load via media=print + onload. The form may flash unstyled for ~50 ms — no effect on logic."
-msgstr ""
-
-#: includes/settings.php:125
-msgid "Lightweight anti-spam"
-msgstr ""
-
-#: includes/settings.php:127
-msgid "No external services and no extra requests. Both checks are off by default — turn them on if you don’t already use another anti-spam plugin for your forms."
-msgstr ""
-
-#: includes/settings.php:131
-msgid "Honeypot field"
-msgstr ""
-
-#: includes/settings.php:135
-msgid "Adds a field hidden from visitors to every form. Bots fill it in — such submissions are marked as spam."
-msgstr ""
-
-#: includes/settings.php:140
-msgid "Time trap"
-msgstr ""
-
-#: includes/settings.php:144
-msgid "Marks as spam submissions sent faster than a human could fill in the form, and submissions from clients without JavaScript."
-msgstr ""
-
-#: includes/settings.php:148
+#: includes/settings.php:101
 msgid "Minimum time on page before sending, seconds:"
 msgstr ""
 
-#: includes/settings.php:152
-msgid "Default 3. Works with page caching: the time is measured in the visitor’s browser."
+#: includes/settings.php:103
+msgid ""
+"Default 3. Works with page caching: the time is measured in the visitor’s "
+"browser."
 msgstr ""
 
-#: includes/settings.php:187
-msgid "Spam protection without a PageSpeed hit: choose Google reCAPTCHA v3, Yandex SmartCaptcha (invisible, works reliably from Russia) or Cloudflare Turnstile — the provider’s script loads only on the first interaction with a form, and the check is server-side."
+#: includes/settings.php:121
+msgid "CF7 Performance — Defer"
 msgstr ""
 
-#: includes/settings.php:201
+#: includes/settings.php:125
+msgid "Faster forms. Less spam. Captcha only when it is needed."
+msgstr ""
+
+#: includes/settings.php:126
+msgid "Plugin page / documentation"
+msgstr ""
+
+#: includes/settings.php:138
+msgid "Move wp-hooks/wp-i18n to the footer"
+msgstr ""
+
+#: includes/settings.php:138
+msgid ""
+"Removes the first-paint block caused by CF7’s dependency scripts. Safe on "
+"every page."
+msgstr ""
+
+#: includes/settings.php:139
+msgid "Async-load CF7 CSS"
+msgstr ""
+
+#: includes/settings.php:139
+msgid ""
+"Form styles load via media=print + onload. The form may flash unstyled for "
+"~50 ms — no effect on logic."
+msgstr ""
+
+#: includes/settings.php:144
+msgid "Lightweight anti-spam"
+msgstr ""
+
+#: includes/settings.php:145
+msgid ""
+"No external services and no extra requests. Both checks are off by default — "
+"turn them on if you don’t already use another anti-spam plugin for your "
+"forms."
+msgstr ""
+
+#: includes/settings.php:148
+msgid ""
+"Adds a field hidden from visitors to every form. Bots fill it in — such "
+"submissions are marked as spam."
+msgstr ""
+
+#: includes/settings.php:149
+msgid ""
+"Marks as spam submissions sent faster than a human could fill in the form, "
+"and submissions from clients without JavaScript."
+msgstr ""
+
+#: includes/settings.php:160
+msgid "Save changes"
+msgstr ""
+
+#: includes/settings.php:181
+msgid ""
+"Spam protection without a PageSpeed hit: choose Google reCAPTCHA v3, Yandex "
+"SmartCaptcha (invisible, works reliably from Russia) or Cloudflare Turnstile "
+"— the provider’s script loads only on the first interaction with a form, and "
+"the check is server-side."
+msgstr ""
+
+#: includes/settings.php:195 includes/spam-log__premium_only.php:233
 msgid "Blocked spam"
 msgstr ""
 
 #. translators: 1: number of blocked submissions, 2: date counting started
-#: includes/settings.php:207
+#: includes/settings.php:201
 #, php-format
 msgid "%1$s spam submission blocked since %2$s."
 msgid_plural "%1$s spam submissions blocked since %2$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/settings.php:212
-msgid "Nothing blocked yet. Submissions stopped by the honeypot, the time trap or the captcha are counted here."
+#: includes/settings.php:206
+msgid ""
+"Nothing blocked yet. Submissions stopped by the honeypot, the time trap or "
+"the captcha are counted here."
 msgstr ""
 
-#: includes/settings.php:222
-msgid "Breakdown by reason, a 30-day chart and a log of what bots typed into your forms."
+#: includes/settings.php:216
+msgid ""
+"Breakdown by reason, a 30-day chart and a log of what bots typed into your "
+"forms."
 msgstr ""
 
-#: includes/spam-log__premium_only.php:194
+#: includes/spam-log__premium_only.php:174
+msgid "Statistics and the spam log have been reset."
+msgstr ""
+
+#: includes/spam-log__premium_only.php:180
+msgid "Blocked by reason"
+msgstr ""
+
+#: includes/spam-log__premium_only.php:198
+msgid ""
+"All counters and stored spam entries will be deleted. This cannot be undone."
+msgstr ""
+
+#: includes/spam-log__premium_only.php:198
+msgid "Reset"
+msgstr ""
+
+#: includes/spam-log__premium_only.php:198
+msgid "Reset statistics and log?"
+msgstr ""
+
+#: includes/spam-log__premium_only.php:201
 msgid "Reset statistics and log"
 msgstr ""
 
-#: includes/spam-log__premium_only.php:211
+#: includes/spam-log__premium_only.php:219
 msgid "Last 30 days"
 msgstr ""
 
-#: includes/spam-log__premium_only.php:212
+#: includes/spam-log__premium_only.php:220
 msgid "Blocked submissions per day, last 30 days"
 msgstr ""
 
-#: includes/spam-log__premium_only.php:240
-msgid "Recent blocked submissions"
+#: includes/spam-log__premium_only.php:232
+msgid "Daily counts"
 msgstr ""
 
-#: includes/spam-log__premium_only.php:242
-msgid "What was typed into the form. No IP addresses are stored; values are cut to 100 characters, entries are kept for 30 days."
-msgstr ""
-
-#: includes/spam-log__premium_only.php:245
-msgid "No entries yet."
-msgstr ""
-
-#: includes/spam-log__premium_only.php:251
+#: includes/spam-log__premium_only.php:233
+#: includes/spam-log__premium_only.php:270
 msgid "Date"
 msgstr ""
 
-#: includes/spam-log__premium_only.php:252
+#: includes/spam-log__premium_only.php:258
+#: includes/spam-log__premium_only.php:266
+msgid "Recent blocked submissions"
+msgstr ""
+
+#: includes/spam-log__premium_only.php:260
+msgid ""
+"What was typed into the form. No IP addresses are stored; values are cut to "
+"100 characters, entries are kept for 30 days."
+msgstr ""
+
+#: includes/spam-log__premium_only.php:263
+msgid "No entries yet."
+msgstr ""
+
+#: includes/spam-log__premium_only.php:271
 msgid "Form"
 msgstr ""
 
-#: includes/spam-log__premium_only.php:253
+#: includes/spam-log__premium_only.php:272
 msgid "Reason"
 msgstr ""
 
-#: includes/spam-log__premium_only.php:254
+#: includes/spam-log__premium_only.php:273
 msgid "Submitted fields"
 msgstr ""
 
