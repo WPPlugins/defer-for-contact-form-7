@@ -27,10 +27,16 @@
 		if (!window.wpcf7 || typeof window.wpcf7.init !== 'function') {
 			return;
 		}
-		var forms = document.querySelectorAll('.wpcf7-form');
+		var forms = document.querySelectorAll('.wpcf7 > form, .wpcf7-form');
 		for (var i = 0; i < forms.length; i++) {
-			if (!forms[i].wpcf7) {
-				window.wpcf7.init(forms[i]);
+			var f = forms[i];
+			if (f.classList && f.classList.contains('init')) {
+				continue;
+			}
+			try {
+				window.wpcf7.init(f);
+			} catch (err) {
+				// Не даём ошибке на одной форме (например, скрытой) сломать остальные.
 			}
 		}
 	}
@@ -50,24 +56,28 @@
 				if (pendingForm) {
 					var form = pendingForm;
 					pendingForm = null;
-					form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+					if (window.wpcf7 && typeof window.wpcf7.submit === 'function') {
+						window.wpcf7.submit(form);
+					} else {
+						form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+					}
 				}
 			});
 		});
 	}
 
 	function onInteract(e) {
-		if (e.target && e.target.closest && e.target.closest('.wpcf7-form')) {
+		if (e.target && e.target.closest && e.target.closest('.wpcf7-form, .wpcf7 > form')) {
 			triggerLoad();
 		}
 	}
 
 	function onSubmit(e) {
-		if (loaded) {
+		if (loaded && window.wpcf7) {
 			return;
 		}
 		var form = e.target;
-		if (!form || !form.matches || !form.matches('.wpcf7-form')) {
+		if (!form || !form.matches || !form.matches('.wpcf7-form, .wpcf7 > form')) {
 			return;
 		}
 		e.preventDefault();
