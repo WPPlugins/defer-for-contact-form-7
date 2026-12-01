@@ -64,6 +64,7 @@ function cf7defer_sanitize($input)
 
     $out = array(
         'defer_core'           => empty($input['defer_core']) ? 0 : 1,
+        'defer_cf7_js'         => empty($input['defer_cf7_js']) ? 0 : 1,
         'async_css'            => empty($input['async_css']) ? 0 : 1,
         'honeypot_enabled'     => empty($input['honeypot_enabled']) ? 0 : 1,
         'timetrap_enabled'     => empty($input['timetrap_enabled']) ? 0 : 1,
@@ -136,6 +137,7 @@ function cf7defer_render_page()
                 <div class="cf7defer-grid2">
                     <?php
                     cf7defer_toggle_card('defer_core', __('Move wp-hooks/wp-i18n to the footer', 'defer-for-contact-form-7'), __('Removes the first-paint block caused by CF7’s dependency scripts. Safe on every page.', 'defer-for-contact-form-7'), $o);
+                    cf7defer_toggle_card('defer_cf7_js', __('Defer CF7 form scripts until interaction', 'defer-for-contact-form-7'), __('Loads swv and contact-form-7 index.js only on first form interaction (focus, pointer, hover, or submit), eliminating startup forced reflow and schema requests.', 'defer-for-contact-form-7'), $o);
                     cf7defer_toggle_card('async_css', __('Async-load CF7 CSS', 'defer-for-contact-form-7'), __('Form styles load via media=print + onload. The form may flash unstyled for ~50 ms — no effect on logic.', 'defer-for-contact-form-7'), $o);
                     ?>
                 </div>

@@ -78,3 +78,81 @@ function cf7defer_async_css($html, $handle)
         $html
     );
 }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * 3. Отложенная загрузка swv и contact-form-7 (index.js) до взаимодействия.
+ *
+ * Убирает forced reflow и запросы /feedback/schema из критического пути загрузки.
+ * Инлайн-конфиг (var wpcf7 = {...}) сохраняется на месте; сами внешние теги
+ * <script src="..."> для swv и contact-form-7 вырезаются и подгружаются
+ * лениво при первом focusin / pointerdown / mouseover / submit на .wpcf7-form.
+ * ────────────────────────────────────────────────────────────────────────── */
+add_action('wp_enqueue_scripts', 'cf7defer_lazy_cf7_enqueue', 100);
+function cf7defer_lazy_cf7_enqueue()
+{
+    if (is_admin()) {
+        return;
+    }
+
+    $o = cf7defer_get_options();
+    if (empty($o['defer_cf7_js']) || !wp_script_is('contact-form-7', 'enqueued')) {
+        return;
+    }
+
+    $scripts = wp_scripts();
+    $cf7_url = cf7defer_script_url($scripts, 'contact-form-7');
+    if ('' === $cf7_url) {
+        return;
+    }
+
+    wp_enqueue_script(
+        'cf7defer-lazy-cf7',
+        CF7DEFER_URL . 'assets/js/defer-cf7.js',
+        array(),
+        CF7DEFER_VERSION,
+        true
+    );
+    wp_localize_script('cf7defer-lazy-cf7', 'cf7deferLazyCf7', array(
+        'swv' => cf7defer_script_url($scripts, 'swv'),
+        'cf7' => $cf7_url,
+    ));
+}
+
+/**
+ * Собирает полный URL зарегистрированного скрипта с учётом ?ver=.
+ */
+function cf7defer_script_url($scripts, $handle)
+{
+    if (!isset($scripts->registered[$handle])) {
+        return '';
+    }
+    $obj = $scripts->registered[$handle];
+    if (empty($obj->src)) {
+        return '';
+    }
+    $src = $obj->src;
+    if (0 === strpos($src, '/')) {
+        $src = site_url($src);
+    }
+    if (!empty($obj->ver)) {
+        $src = add_query_arg('ver', $obj->ver, $src);
+    }
+    return $src;
+}
+
+add_filter('script_loader_tag', 'cf7defer_strip_lazy_cf7_tags', 10, 3);
+function cf7defer_strip_lazy_cf7_tags($tag, $handle, $src)
+{
+    if (is_admin() || ('swv' !== $handle && 'contact-form-7' !== $handle)) {
+        return $tag;
+    }
+
+    $o = cf7defer_get_options();
+    if (empty($o['defer_cf7_js']) || !wp_script_is('cf7defer-lazy-cf7', 'enqueued')) {
+        return $tag;
+    }
+
+    // Удаляем только тег <script ... src=...></script>, сохраняя inline-блоки
+    // (например, var wpcf7 = {...}; от wp_localize_script).
+    return (string) preg_replace('#<script\b[^>]*\bsrc=[^>]*></script>\s*#i', '', $tag);
+}

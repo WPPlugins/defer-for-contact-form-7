@@ -4,7 +4,7 @@
  * Plugin Name:       Defer for Contact Form 7
  * Plugin URI:        https://rowan-web.ru/en/plugins/defer-for-contact-form-7/
  * Description:       Takes Contact Form 7 off the critical rendering path: moves its head scripts to the footer and loads the form CSS asynchronously. No PageSpeed hit.
- * Version:           1.4.0
+ * Version:           1.4.1
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Requires Plugins:  contact-form-7
@@ -100,7 +100,7 @@ if ( function_exists( 'cf7defer_fs' ) ) {
         do_action( 'cf7defer_fs_loaded' );
     }
     /* ── Плагин ──────────────────────────────────────────────────────────── */
-    define( 'CF7DEFER_VERSION', '1.4.0' );
+    define( 'CF7DEFER_VERSION', '1.4.1' );
     define( 'CF7DEFER_FILE', __FILE__ );
     define( 'CF7DEFER_DIR', plugin_dir_path( __FILE__ ) );
     define( 'CF7DEFER_URL', plugin_dir_url( __FILE__ ) );
@@ -155,6 +155,7 @@ if ( function_exists( 'cf7defer_fs' ) ) {
     function cf7defer_defaults() {
         return apply_filters( 'cf7defer_defaults', array(
             'defer_core'           => 1,
+            'defer_cf7_js'         => 0,
             'async_css'            => 1,
             'honeypot_enabled'     => 0,
             'timetrap_enabled'     => 0,
