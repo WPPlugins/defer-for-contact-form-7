@@ -2,9 +2,9 @@
 Contributors: ryabininvitaliy
 Tags: contact form 7, performance, pagespeed, anti-spam, turnstile
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.2
+Stable tag: 1.4.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -119,6 +119,10 @@ Questions, bug reports or feature requests: the plugin's support forum on WordPr
 Background article: https://rowan-web.ru/en/blog/defer-for-contact-form-7/
 
 == Changelog ==
+
+= 1.4.3 =
+* New: optional deferred loading of Contact Form 7 form scripts (`swv` and `index.js`) until the first form interaction (`focusin`, `pointerdown`, `mouseover`, or `submit`), eliminating startup forced reflow and `/feedback/schema` requests.
+* Fix: properly triggers CF7's `DOMContentLoaded` initialization after lazy script loading and waits for form initialization (including themes that defer `wpcf7.init` to `requestAnimationFrame`) before submitting.
 
 = 1.4.0 =
 * Protection status shows configuration, parallel captcha integrations and recorded server failures/recovery without making verification requests when settings open.
