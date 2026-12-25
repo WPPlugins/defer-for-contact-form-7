@@ -4,7 +4,7 @@ Tags: contact form 7, performance, pagespeed, anti-spam, turnstile
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.4.3
+Stable tag: 1.4.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -119,6 +119,9 @@ Questions, bug reports or feature requests: the plugin's support forum on WordPr
 Background article: https://rowan-web.ru/en/blog/defer-for-contact-form-7/
 
 == Changelog ==
+
+= 1.4.4 =
+* Fix: the hidden anti-spam honeypot label now uses the site/page locale instead of the Contact Form 7 form's `_locale`, preventing foreign-language text from leaking into HTML when a form was created under a different admin profile language.
 
 = 1.4.3 =
 * New: optional deferred loading of Contact Form 7 form scripts (`swv` and `index.js`) until the first form interaction (`focusin`, `pointerdown`, `mouseover`, or `submit`), eliminating startup forced reflow and `/feedback/schema` requests.

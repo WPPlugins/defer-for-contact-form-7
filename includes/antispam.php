@@ -30,8 +30,23 @@ function cf7defer_honeypot_field($elements)
         return $elements;
     }
 
+    // CF7 переключает локаль на _locale формы во время wpcf7_form_elements.
+    // Если форму создавал админ с другим языком профиля, в HTML утекает чужой язык —
+    // временно возвращаем локаль сайта/страницы, затем восстанавливаем локаль формы.
+    $switched = function_exists('is_locale_switched') && is_locale_switched();
+    $form_locale = $switched ? get_locale() : null;
+    if ($switched) {
+        restore_previous_locale();
+    }
+
+    $label = esc_html__('Leave this field empty', 'defer-for-contact-form-7');
+
+    if ($switched && $form_locale) {
+        switch_to_locale($form_locale);
+    }
+
     $html = '<span class="cf7defer-hp" aria-hidden="true">'
-        . '<label>' . esc_html__('Leave this field empty', 'defer-for-contact-form-7')
+        . '<label>' . $label
         . ' <input type="text" name="' . esc_attr(CF7DEFER_HP_FIELD) . '" value="" size="40" tabindex="-1" autocomplete="off" />'
         . '</label></span>';
 
